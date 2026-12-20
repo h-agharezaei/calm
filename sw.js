@@ -15,7 +15,7 @@
  *
  * Bump VERSION whenever a precached file changes (the ?v= values below, index.html, bowl sounds).
  */
-const VERSION = 'calm-v66';
+const VERSION = 'calm-v67';
 const SHELL_CACHE = `${VERSION}-shell`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const ASSET_CACHE = 'calm-assets';            // images, fonts, icons: kept across versions
@@ -26,7 +26,7 @@ const PRECACHE = [
     './',
     'index.html',
     'manifest.webmanifest',
-    'assets/css/style.css?v=45',
+    'assets/css/style.css?v=46',
     'assets/js/script.js?v=79',
     'assets/js/analytics.js?v=10',
     'assets/js/bale.js?v=10',

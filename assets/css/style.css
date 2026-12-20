@@ -2506,36 +2506,28 @@ body:has(#breathStage:not([hidden])) .donate-fab {
     overflow: visible;
 }
 
-.nadi-nose {
-    fill: none;
-    stroke: rgba(255, 255, 255, 0.8);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
 .nadi-nostril {
-    fill: rgba(20, 22, 50, 0.75);
-    stroke: rgba(255, 255, 255, 0.5);
-    stroke-width: 1.2;
     transform-box: fill-box;
     transform-origin: center;
     transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
 .nadi-finger {
-    fill: rgba(205, 210, 255, 0.92);
-    stroke: rgba(118, 75, 162, 0.6);
-    stroke-width: 1.2;
     opacity: 0;
-    transition: transform 0.55s cubic-bezier(.3, .7, .3, 1), opacity 0.45s ease;
+    filter: drop-shadow(0 2px 6px rgba(40, 30, 90, 0.45));
+    transition: transform 0.6s cubic-bezier(.3, .7, .3, 1), opacity 0.45s ease;
 }
 
-.nadi-finger.nadi-L { transform: translateX(-18px); }
-.nadi-finger.nadi-R { transform: translateX(18px); }
+.nadi-finger.nadi-L { transform: translateX(-24px); }
+.nadi-finger.nadi-R { transform: translateX(24px); }
 
-.nadi-air circle {
-    fill: #e6eaff;
+.nadi-air path {
+    fill: none;
+    stroke: #eef0ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 20 40;
+    stroke-dashoffset: 20;
     opacity: 0;
     filter: drop-shadow(0 0 3px rgba(200, 210, 255, 0.9));
 }
@@ -2543,7 +2535,7 @@ body:has(#breathStage:not([hidden])) .donate-fab {
 .nadi-label {
     fill: rgba(255, 255, 255, 0.75);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     text-anchor: middle;
 }
 
@@ -2556,34 +2548,37 @@ body:has(#breathStage:not([hidden])) .donate-fab {
 
 .nadi-guide[data-open="L"] .nadi-nostril.nadi-R,
 .nadi-guide[data-open="R"] .nadi-nostril.nadi-L {
-    transform: scaleY(0.25);
-    opacity: 0.5;
+    transform: scaleY(0.2);
+    opacity: 0.4;
 }
 
-/* طرفِ باز: ذره‌های هوا به داخل (دم) یا بیرون (بازدم) */
-.nadi-guide[data-open="L"][data-flow="in"] .nadi-air.nadi-L circle,
-.nadi-guide[data-open="R"][data-flow="in"] .nadi-air.nadi-R circle {
-    animation: nadiAirIn 1.4s ease-in infinite;
+/* طرفِ باز: رشته‌های هوا به داخل (دم) یا بیرون (بازدم) */
+.nadi-guide[data-open="L"][data-flow="in"] .nadi-air.nadi-L path,
+.nadi-guide[data-open="R"][data-flow="in"] .nadi-air.nadi-R path {
+    animation: nadiAirIn 1.6s ease-in-out infinite;
 }
 
-.nadi-guide[data-open="L"][data-flow="out"] .nadi-air.nadi-L circle,
-.nadi-guide[data-open="R"][data-flow="out"] .nadi-air.nadi-R circle {
-    animation: nadiAirOut 1.4s ease-out infinite;
+.nadi-guide[data-open="L"][data-flow="out"] .nadi-air.nadi-L path,
+.nadi-guide[data-open="R"][data-flow="out"] .nadi-air.nadi-R path {
+    animation: nadiAirOut 1.6s ease-in-out infinite;
 }
 
-.nadi-air circle:nth-child(2) { animation-delay: 0.45s !important; }
-.nadi-air circle:nth-child(3) { animation-delay: 0.9s !important; }
+.nadi-air path:nth-child(2) { animation-delay: 0.5s !important; }
+.nadi-air path:nth-child(3) { animation-delay: 1s !important; }
 
+/* جهت مسیرها از سوراخ بینی به پایین است */
 @keyframes nadiAirIn {
-    0%   { transform: translateY(16px); opacity: 0; }
-    30%  { opacity: 1; }
-    100% { transform: translateY(-14px); opacity: 0; }
+    0%   { stroke-dashoffset: -40; opacity: 0; }
+    25%  { opacity: 0.95; }
+    80%  { opacity: 0.6; }
+    100% { stroke-dashoffset: 20; opacity: 0; }
 }
 
 @keyframes nadiAirOut {
-    0%   { transform: translateY(-14px); opacity: 0; }
-    30%  { opacity: 1; }
-    100% { transform: translateY(18px); opacity: 0; }
+    0%   { stroke-dashoffset: 20; opacity: 0; }
+    25%  { opacity: 0.95; }
+    80%  { opacity: 0.6; }
+    100% { stroke-dashoffset: -40; opacity: 0; }
 }
 
 .breath-stage.nadi .breath-visual,
@@ -2617,10 +2612,9 @@ body:has(#breathStage:not([hidden])) .donate-fab {
 
 @media (prefers-reduced-motion: reduce) {
     .nadi-finger, .nadi-nostril { transition: none; }
-    .nadi-guide .nadi-air circle { animation: none !important; }
-    .nadi-guide[data-open="L"][data-flow] .nadi-air.nadi-L circle,
-    .nadi-guide[data-open="R"][data-flow] .nadi-air.nadi-R circle { opacity: 0.8; }
-    .nadi-guide[data-flow=""] .nadi-air circle { opacity: 0 !important; }
+    .nadi-guide .nadi-air path { animation: none !important; stroke-dasharray: none; }
+    .nadi-guide[data-open="L"]:not([data-flow=""]) .nadi-air.nadi-L path,
+    .nadi-guide[data-open="R"]:not([data-flow=""]) .nadi-air.nadi-R path { opacity: 0.7; }
 }
 
 @media (prefers-reduced-motion: reduce) {
