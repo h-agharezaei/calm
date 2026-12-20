@@ -487,6 +487,8 @@ Object.assign(translations.en, {
     breathPhaseOutL: 'Exhale through the left nostril',
     breathPhaseOutR: 'Exhale through the right nostril',
     breathNadiAlt: 'alternating nostrils',
+    breathNadiLeft: 'Left',
+    breathNadiRight: 'Right',
     breathPhaseHold: 'Hold',
     breathHoldShort: 'Hold',
     breathPhaseOut: 'Exhale',
@@ -540,6 +542,8 @@ Object.assign(translations.fa, {
     breathPhaseOutL: 'بازدم از سوراخ چپ بینی',
     breathPhaseOutR: 'بازدم از سوراخ راست بینی',
     breathNadiAlt: 'یک‌درمیان از دو سوراخ بینی',
+    breathNadiLeft: 'چپ',
+    breathNadiRight: 'راست',
     breathPhaseHold: 'نگه دارید',
     breathHoldShort: 'نگه‌داشت',
     breathPhaseOut: 'بازدم',
@@ -6147,6 +6151,7 @@ const breathCountEl = document.getElementById('breathCount');
 const breathRoundEl = document.getElementById('breathRound');
 const breathStopBtn = document.getElementById('breathStopBtn');
 const breathDoneEl = document.getElementById('breathDone');
+const nadiGuide = document.getElementById('nadiGuide');
 
 const breathSettings = {
     pattern: 'box',
@@ -6406,7 +6411,15 @@ function enterBreathPhase() {
     breathCircle.classList.toggle('holding', holding);
     // در نگه‌داشت دایره ثابت می‌ماند؛ در دم و بازدم در طول فاز بزرگ/کوچک می‌شود
     if (!holding) setCircle(phase.to, phase.dur);
+    // نادی شودانا: سوراخ باز و جهت هوا (inL → باز: چپ، هوا: دم)
+    if (/^(in|out)[LR]$/.test(phase.kind)) setNadiGuide(phase.kind.slice(-1), phase.kind.slice(0, -1));
     renderBreathRound();
+}
+
+// open: 'L' | 'R' (سوراخ باز؛ آن طرف دیگر با انگشت بسته است)، flow: 'in' | 'out' | ''
+function setNadiGuide(open, flow) {
+    nadiGuide.dataset.open = open;
+    nadiGuide.dataset.flow = flow;
 }
 
 function startBreathing() {
@@ -6474,6 +6487,10 @@ function beginBreath() {
     breathRoundEl.textContent = '';
     breathPhaseEl.textContent = bt('breathPrep');
     breathCircle.classList.remove('holding');
+    const nadi = !!BREATH_PATTERNS[pattern].nadi;
+    breathStage.classList.toggle('nadi', nadi);
+    nadiGuide.hidden = !nadi;
+    if (nadi) setNadiGuide('L', ''); // آماده‌شدن: شست روی سوراخ راست
     setCircle(BREATH_SCALE_MIN, 0);
     breathCircle.getBoundingClientRect(); // اعمال فوری حالت اولیه، قبل از انیمیشن
     breathCountEl.textContent = fmtNum(Math.ceil(BREATH_PREP_MS / 1000));
