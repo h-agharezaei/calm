@@ -67,7 +67,7 @@
     </script>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=44">
+    <link rel="stylesheet" href="assets/css/style.css?v=45">
     
  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54a5c1f34bde403fb376d604168b982e"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -240,6 +240,24 @@
                     <rect x="14" y="4.5" width="4" height="15" rx="1.2"></rect>
                 </svg>
             </div>
+        </div>
+        <!-- راهنمای تصویری نادی شودانا: کدام سوراخ بینی بسته است و هوا از کدام طرف می‌رود -->
+        <div class="nadi-guide" id="nadiGuide" aria-hidden="true" hidden>
+            <svg viewBox="0 0 200 150">
+                <path class="nadi-nose" d="M91 4 C91 30 86 58 74 80 C62 90 52 100 56 111 C60 120 74 122 84 118 C90 115 95 117 100 119 C105 117 110 115 116 118 C126 122 140 120 144 111 C148 100 138 90 126 80 C114 58 109 30 109 4"></path>
+                <ellipse class="nadi-nostril nadi-L" cx="82" cy="110" rx="8" ry="4.6"></ellipse>
+                <ellipse class="nadi-nostril nadi-R" cx="118" cy="110" rx="8" ry="4.6"></ellipse>
+                <rect class="nadi-finger nadi-L" x="16" y="96" width="42" height="19" rx="9.5"></rect>
+                <rect class="nadi-finger nadi-R" x="142" y="96" width="42" height="19" rx="9.5"></rect>
+                <g class="nadi-air nadi-L">
+                    <circle cx="82" cy="128" r="3.2"></circle><circle cx="76" cy="128" r="2.6"></circle><circle cx="88" cy="128" r="2.6"></circle>
+                </g>
+                <g class="nadi-air nadi-R">
+                    <circle cx="118" cy="128" r="3.2"></circle><circle cx="112" cy="128" r="2.6"></circle><circle cx="124" cy="128" r="2.6"></circle>
+                </g>
+                <text class="nadi-label" x="37" y="138" data-i18n="breathNadiLeft">چپ</text>
+                <text class="nadi-label" x="163" y="138" data-i18n="breathNadiRight">راست</text>
+            </svg>
         </div>
         <div class="breath-phase" id="breathPhase" role="status" aria-live="polite"></div>
         <div class="breath-count" id="breathCount" aria-hidden="true"></div>
@@ -976,7 +994,7 @@
     </audio>
 
     <script defer src="assets/js/analytics.js?v=10"></script>
-    <script defer src="assets/js/script.js?v=78"></script>
+    <script defer src="assets/js/script.js?v=79"></script>
     <script defer src="assets/js/bale.js?v=10"></script>
 </body>
 </html>
