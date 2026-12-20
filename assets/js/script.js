@@ -148,7 +148,7 @@ const translations = {
         aboutTitle: 'About Calm',
         aboutDescription: '<strong>Calm</strong> is a peaceful web space for mindful breathing, meditation and focus. Guided breathing exercises and timed meditation, with calming images and soothing sounds, without distractions.',
         aboutFeatures: 'Features',
-        aboutFeatureBreath: '<strong>Breathing exercises:</strong> eight methods including Box, 4-7-8 and the physiological sigh, with a guided inhale/exhale circle, your choice of rounds and your practice stats',
+        aboutFeatureBreath: '<strong>Breathing exercises:</strong> nine methods including Box, 4-7-8, the physiological sigh and Nadi Shodhana, with a guided inhale/exhale circle, your choice of rounds and your practice stats',
         aboutFeatureMeditation: '<strong>Timed meditation:</strong> from 10 minutes to several hours, with a bell at the start and end and a background sound of your choice',
         aboutFeature1: '<strong>Beautiful images:</strong> a collection of calming images, fixed or rotating automatically',
         aboutFeatureKaleido: '<strong>Kaleidoscope:</strong> a slow, moving kaleidoscope as your background instead of an image',
@@ -303,7 +303,7 @@ const translations = {
         aboutTitle: 'درباره Calm',
         aboutDescription: '<strong>Calm</strong> یک محیط وب آرامش‌بخش برای تنفس آگاهانه، مدیتیشن و تمرکز است. تمرین‌های تنفس هدایت‌شده و مدیتیشن زمان‌دار، در کنار تصاویر و صداهای آرام و بدون حواس‌پرتی.',
         aboutFeatures: 'ویژگی‌ها',
-        aboutFeatureBreath: '<strong>تمرین تنفس:</strong> هشت روش از جمله باکس، ۴-۷-۸ و آه فیزیولوژیک، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما',
+        aboutFeatureBreath: '<strong>تمرین تنفس:</strong> نُه روش از جمله باکس، ۴-۷-۸، آه فیزیولوژیک و نادی شودانا، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما',
         aboutFeatureMeditation: '<strong>مدیتیشن زمان‌دار:</strong> از ۱۰ دقیقه تا چند ساعت، با زنگ آغاز و پایان و صدای پس‌زمینه‌ی دلخواه',
         aboutFeature1: '<strong>تصاویر زیبا:</strong> مجموعه‌ای از تصاویر آرامش‌بخش، ثابت یا با چرخش خودکار',
         aboutFeatureKaleido: '<strong>زیبابین:</strong> یک زیبابین (کالیدوسکوپ) آرام و متحرک به‌جای تصویر، به‌عنوان پس‌زمینه',
@@ -457,6 +457,7 @@ Object.assign(translations.en, {
     breathCalm: '4-6 Calm',
     breathExhale: 'Long exhale',
     breathSigh: 'Physiological sigh',
+    breathNadi: 'Nadi Shodhana',
     breathCustom: 'Custom',
     breathDesc_box: 'Four equal phases. Helps you stay focused and steady under pressure.',
     breathDesc_478: 'A short inhale, a long hold and a slow exhale. Good before sleep and for quick calming.',
@@ -465,6 +466,7 @@ Object.assign(translations.en, {
     breathDesc_calm: 'Inhale 4, exhale 6. The simplest way to start and ease tension.',
     breathDesc_exhale: 'Inhale 4, exhale 8: an exhale twice as long as the inhale. Helps with anxiety.',
     breathDesc_sigh: 'Two inhales in a row (the second one short) and one long exhale. A fast stress reliever; 3 to 5 rounds are enough.',
+    breathDesc_nadi: 'Alternate nostril breathing from yoga. With your right thumb close the right nostril and with your ring finger the left one, and switch as the guide says. One round covers both sides. If your nose is blocked, choose another method.',
     breathDesc_custom: 'Set the length of every phase yourself.',
     breathCustomLabel: 'Length of each phase (seconds)',
     breathIn: 'Inhale',
@@ -480,6 +482,11 @@ Object.assign(translations.en, {
     breathBlockedNote: 'A meditation is in progress. You can start a breathing exercise after it ends.',
     breathPhaseIn: 'Inhale',
     breathPhaseIn2: 'Inhale again, a little more',
+    breathPhaseInL: 'Inhale through the left nostril',
+    breathPhaseInR: 'Inhale through the right nostril',
+    breathPhaseOutL: 'Exhale through the left nostril',
+    breathPhaseOutR: 'Exhale through the right nostril',
+    breathNadiAlt: 'alternating nostrils',
     breathPhaseHold: 'Hold',
     breathHoldShort: 'Hold',
     breathPhaseOut: 'Exhale',
@@ -503,6 +510,7 @@ Object.assign(translations.fa, {
     breathCalm: '۴-۶ آرام',
     breathExhale: 'بازدم بلند',
     breathSigh: 'آه فیزیولوژیک',
+    breathNadi: 'نادی شودانا',
     breathCustom: 'دلخواه',
     breathDesc_box: 'چهار مرحله‌ی مساوی. برای تمرکز و آرام ماندن ذهن زیر فشار.',
     breathDesc_478: 'دم کوتاه، نگه‌داشت بلند و بازدم آهسته. مناسب پیش از خواب و آرام‌شدن سریع.',
@@ -511,6 +519,7 @@ Object.assign(translations.fa, {
     breathDesc_calm: 'دم ۴ و بازدم ۶. ساده‌ترین روش برای شروع و کم‌کردن تنش.',
     breathDesc_exhale: 'دم ۴ و بازدم ۸؛ بازدم دو برابر دم. برای کاهش اضطراب.',
     breathDesc_sigh: 'دو دم پشت‌سرهم (دم دوم کوتاه) و یک بازدم بلند. راهی سریع برای کم‌کردن استرس؛ ۳ تا ۵ دور کافی است.',
+    breathDesc_nadi: 'تنفس یک‌درمیان از دو سوراخ بینی، از تمرین‌های یوگا. با شست دست راست سوراخ راست و با انگشت حلقه سوراخ چپ را ببندید و طبق راهنما جابه‌جا کنید. هر دور یک بار از هر دو طرف است. اگر بینی‌تان گرفته است، روش دیگری را انتخاب کنید.',
     breathDesc_custom: 'زمان هر مرحله را خودتان تعیین کنید.',
     breathCustomLabel: 'زمان هر مرحله (ثانیه)',
     breathIn: 'دم',
@@ -526,6 +535,11 @@ Object.assign(translations.fa, {
     breathBlockedNote: 'یک مدیتیشن در جریان است. پس از پایان آن می‌توانید تمرین تنفس را شروع کنید.',
     breathPhaseIn: 'دم',
     breathPhaseIn2: 'کمی دیگر دم بگیرید',
+    breathPhaseInL: 'دم از سوراخ چپ بینی',
+    breathPhaseInR: 'دم از سوراخ راست بینی',
+    breathPhaseOutL: 'بازدم از سوراخ چپ بینی',
+    breathPhaseOutR: 'بازدم از سوراخ راست بینی',
+    breathNadiAlt: 'یک‌درمیان از دو سوراخ بینی',
     breathPhaseHold: 'نگه دارید',
     breathHoldShort: 'نگه‌داشت',
     breathPhaseOut: 'بازدم',
@@ -6099,6 +6113,7 @@ const BREATH_PATTERNS = {
     calm:     { times: [4, 0, 6, 0] },
     exhale:   { times: [4, 0, 8, 0] },
     sigh:     { sigh: true },        // دم ۲ + دم کوتاه ۱ + بازدم ۶
+    nadi:     { nadi: true },        // نادی شودانا: دم چپ ۴، بازدم راست ۶، دم راست ۴، بازدم چپ ۶
     custom:   { times: [4, 4, 4, 4] }
 };
 const BREATH_FIELDS = ['in', 'hold1', 'out', 'hold2'];
@@ -6175,6 +6190,15 @@ function buildBreathPhases(pattern, times) {
             { kind: 'in', dur: 2, to: 0.85 },
             { kind: 'in2', dur: 1, to: BREATH_SCALE_MAX },
             { kind: 'out', dur: 6, to: BREATH_SCALE_MIN }
+        ];
+    }
+    if (BREATH_PATTERNS[pattern].nadi) {
+        // یک دور = یک بار از هر دو سوراخ بینی؛ بدون نگه‌داشت، برای شروع امن
+        return [
+            { kind: 'inL', dur: 4, to: BREATH_SCALE_MAX },
+            { kind: 'outR', dur: 6, to: BREATH_SCALE_MIN },
+            { kind: 'inR', dur: 4, to: BREATH_SCALE_MAX },
+            { kind: 'outL', dur: 6, to: BREATH_SCALE_MIN }
         ];
     }
     const [inT, h1, outT, h2] = times;
@@ -6264,6 +6288,8 @@ function renderBreathPanel() {
     // خلاصه‌ی زمان‌ها
     if (BREATH_PATTERNS[pattern].sigh) {
         breathTimingEl.textContent = `${bt('breathIn')} ${fmtNum(2)} + ${fmtNum(1)} · ${bt('breathOut')} ${fmtNum(6)}`;
+    } else if (BREATH_PATTERNS[pattern].nadi) {
+        breathTimingEl.textContent = `${bt('breathIn')} ${fmtNum(4)}  •  ${bt('breathOut')} ${fmtNum(6)}  •  ${bt('breathNadiAlt')}`;
     } else {
         const [a, h1, b, h2] = getBreathTimes();
         const parts = [`${bt('breathIn')} ${fmtNum(a)}`];
@@ -6371,7 +6397,10 @@ function renderBreathRound() {
 
 function enterBreathPhase() {
     const phase = breath.phases[breath.phaseIdx];
-    const labels = { in: 'breathPhaseIn', in2: 'breathPhaseIn2', hold: 'breathPhaseHold', out: 'breathPhaseOut' };
+    const labels = {
+        in: 'breathPhaseIn', in2: 'breathPhaseIn2', hold: 'breathPhaseHold', out: 'breathPhaseOut',
+        inL: 'breathPhaseInL', inR: 'breathPhaseInR', outL: 'breathPhaseOutL', outR: 'breathPhaseOutR'
+    };
     breathPhaseEl.textContent = bt(labels[phase.kind]);
     const holding = phase.kind === 'hold';
     breathCircle.classList.toggle('holding', holding);
