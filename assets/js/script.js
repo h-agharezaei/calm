@@ -106,6 +106,7 @@ const translations = {
         bgModeOcean: 'Ocean',
         bgModeMerger: 'Colliding galaxies',
         bgModeCandle: 'Oil lamp',
+        bgModeYinyang: 'Yin & Yang',
         selectImage: 'Select Image:',
         imageChangeInterval: 'Image Change Interval (seconds):',
         updateBgInterval: 'Update',
@@ -147,7 +148,7 @@ const translations = {
         aboutTitle: 'About Calm',
         aboutDescription: '<strong>Calm</strong> is a peaceful web space for mindful breathing, meditation and focus. Guided breathing exercises and timed meditation, with calming images and soothing sounds, without distractions.',
         aboutFeatures: 'Features',
-        aboutFeatureBreath: '<strong>Breathing exercises:</strong> eight methods including Box, 4-7-8 and the physiological sigh, with a guided inhale/exhale circle, your choice of rounds and your practice stats',
+        aboutFeatureBreath: '<strong>Breathing exercises:</strong> nine methods including Box, 4-7-8, the physiological sigh and Nadi Shodhana, with a guided inhale/exhale circle, your choice of rounds and your practice stats',
         aboutFeatureMeditation: '<strong>Timed meditation:</strong> from 10 minutes to several hours, with a bell at the start and end and a background sound of your choice',
         aboutFeature1: '<strong>Beautiful images:</strong> a collection of calming images, fixed or rotating automatically',
         aboutFeatureKaleido: '<strong>Kaleidoscope:</strong> a slow, moving kaleidoscope as your background instead of an image',
@@ -260,6 +261,7 @@ const translations = {
         bgModeOcean: 'اقیانوس',
         bgModeMerger: 'برخورد کهکشان‌ها',
         bgModeCandle: 'چراغ روغنی',
+        bgModeYinyang: 'یین و یانگ',
         selectImage: 'انتخاب تصویر:',
         imageChangeInterval: 'زمان تغییر تصویر (ثانیه):',
         updateBgInterval: 'تغییر زمان',
@@ -301,7 +303,7 @@ const translations = {
         aboutTitle: 'درباره Calm',
         aboutDescription: '<strong>Calm</strong> یک محیط وب آرامش‌بخش برای تنفس آگاهانه، مدیتیشن و تمرکز است. تمرین‌های تنفس هدایت‌شده و مدیتیشن زمان‌دار، در کنار تصاویر و صداهای آرام و بدون حواس‌پرتی.',
         aboutFeatures: 'ویژگی‌ها',
-        aboutFeatureBreath: '<strong>تمرین تنفس:</strong> هشت روش از جمله باکس، ۴-۷-۸ و آه فیزیولوژیک، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما',
+        aboutFeatureBreath: '<strong>تمرین تنفس:</strong> نُه روش از جمله باکس، ۴-۷-۸، آه فیزیولوژیک و نادی شودانا، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما',
         aboutFeatureMeditation: '<strong>مدیتیشن زمان‌دار:</strong> از ۱۰ دقیقه تا چند ساعت، با زنگ آغاز و پایان و صدای پس‌زمینه‌ی دلخواه',
         aboutFeature1: '<strong>تصاویر زیبا:</strong> مجموعه‌ای از تصاویر آرامش‌بخش، ثابت یا با چرخش خودکار',
         aboutFeatureKaleido: '<strong>زیبابین:</strong> یک زیبابین (کالیدوسکوپ) آرام و متحرک به‌جای تصویر، به‌عنوان پس‌زمینه',
@@ -455,6 +457,7 @@ Object.assign(translations.en, {
     breathCalm: '4-6 Calm',
     breathExhale: 'Long exhale',
     breathSigh: 'Physiological sigh',
+    breathNadi: 'Nadi Shodhana',
     breathCustom: 'Custom',
     breathDesc_box: 'Four equal phases. Helps you stay focused and steady under pressure.',
     breathDesc_478: 'A short inhale, a long hold and a slow exhale. Good before sleep and for quick calming.',
@@ -463,6 +466,7 @@ Object.assign(translations.en, {
     breathDesc_calm: 'Inhale 4, exhale 6. The simplest way to start and ease tension.',
     breathDesc_exhale: 'Inhale 4, exhale 8: an exhale twice as long as the inhale. Helps with anxiety.',
     breathDesc_sigh: 'Two inhales in a row (the second one short) and one long exhale. A fast stress reliever; 3 to 5 rounds are enough.',
+    breathDesc_nadi: 'Alternate nostril breathing from yoga. With your right thumb close the right nostril and with your ring finger the left one, and switch as the guide says. One round covers both sides. If your nose is blocked, choose another method.',
     breathDesc_custom: 'Set the length of every phase yourself.',
     breathCustomLabel: 'Length of each phase (seconds)',
     breathIn: 'Inhale',
@@ -478,6 +482,13 @@ Object.assign(translations.en, {
     breathBlockedNote: 'A meditation is in progress. You can start a breathing exercise after it ends.',
     breathPhaseIn: 'Inhale',
     breathPhaseIn2: 'Inhale again, a little more',
+    breathPhaseInL: 'Inhale through the left nostril',
+    breathPhaseInR: 'Inhale through the right nostril',
+    breathPhaseOutL: 'Exhale through the left nostril',
+    breathPhaseOutR: 'Exhale through the right nostril',
+    breathNadiAlt: 'alternating nostrils',
+    breathNadiLeft: 'Left',
+    breathNadiRight: 'Right',
     breathPhaseHold: 'Hold',
     breathHoldShort: 'Hold',
     breathPhaseOut: 'Exhale',
@@ -501,6 +512,7 @@ Object.assign(translations.fa, {
     breathCalm: '۴-۶ آرام',
     breathExhale: 'بازدم بلند',
     breathSigh: 'آه فیزیولوژیک',
+    breathNadi: 'نادی شودانا',
     breathCustom: 'دلخواه',
     breathDesc_box: 'چهار مرحله‌ی مساوی. برای تمرکز و آرام ماندن ذهن زیر فشار.',
     breathDesc_478: 'دم کوتاه، نگه‌داشت بلند و بازدم آهسته. مناسب پیش از خواب و آرام‌شدن سریع.',
@@ -509,6 +521,7 @@ Object.assign(translations.fa, {
     breathDesc_calm: 'دم ۴ و بازدم ۶. ساده‌ترین روش برای شروع و کم‌کردن تنش.',
     breathDesc_exhale: 'دم ۴ و بازدم ۸؛ بازدم دو برابر دم. برای کاهش اضطراب.',
     breathDesc_sigh: 'دو دم پشت‌سرهم (دم دوم کوتاه) و یک بازدم بلند. راهی سریع برای کم‌کردن استرس؛ ۳ تا ۵ دور کافی است.',
+    breathDesc_nadi: 'تنفس یک‌درمیان از دو سوراخ بینی، از تمرین‌های یوگا. با شست دست راست سوراخ راست و با انگشت حلقه سوراخ چپ را ببندید و طبق راهنما جابه‌جا کنید. هر دور یک بار از هر دو طرف است. اگر بینی‌تان گرفته است، روش دیگری را انتخاب کنید.',
     breathDesc_custom: 'زمان هر مرحله را خودتان تعیین کنید.',
     breathCustomLabel: 'زمان هر مرحله (ثانیه)',
     breathIn: 'دم',
@@ -524,6 +537,13 @@ Object.assign(translations.fa, {
     breathBlockedNote: 'یک مدیتیشن در جریان است. پس از پایان آن می‌توانید تمرین تنفس را شروع کنید.',
     breathPhaseIn: 'دم',
     breathPhaseIn2: 'کمی دیگر دم بگیرید',
+    breathPhaseInL: 'دم از سوراخ چپ بینی',
+    breathPhaseInR: 'دم از سوراخ راست بینی',
+    breathPhaseOutL: 'بازدم از سوراخ چپ بینی',
+    breathPhaseOutR: 'بازدم از سوراخ راست بینی',
+    breathNadiAlt: 'یک‌درمیان از دو سوراخ بینی',
+    breathNadiLeft: 'چپ',
+    breathNadiRight: 'راست',
     breathPhaseHold: 'نگه دارید',
     breathHoldShort: 'نگه‌داشت',
     breathPhaseOut: 'بازدم',
@@ -532,6 +552,70 @@ Object.assign(translations.fa, {
     breathRoundOpen: 'دور {0}',
     breathDone: 'تمرین تنفس تمام شد: {0} دور. آفرین.',
     breathDoneStopped: 'تمرین پس از {0} دور پایان یافت.'
+});
+
+// ترجمه‌های تمرین‌های تمرکز
+Object.assign(translations.en, {
+    ariaFocus: 'Focus exercises',
+    ariaFocusStage: 'Focus exercise',
+    focusTitle: 'Focus exercises',
+    focusCardRings: 'Numbers on turning rings',
+    focusCardGrid: 'Numbers on a still grid',
+    focusBack: 'All exercises',
+    focusExLabel: 'Exercise',
+    focusExRings: 'Rotating rings',
+    focusExGrid: 'Schulte table',
+    focusDescRings: 'Numbers sit on rings that slowly turn. Find them in order, starting from 1.',
+    focusDescGrid: 'Numbers are scattered on a still grid. Find them in order, starting from 1.',
+    focusCountLabel: 'How many numbers',
+    focusSpeedLabel: 'Rotation speed',
+    focusSpeedStill: 'Still',
+    focusSpeedSlow: 'Slow',
+    focusSpeedMedium: 'Medium',
+    focusSpeedFast: 'Fast',
+    focusShowTimer: 'Show timer',
+    focusBest: 'Best time for this setup: {0}',
+    focusBlockedNote: 'A meditation or breathing exercise is running. You can start a focus exercise after it ends.',
+    focusStart: 'Start exercise',
+    focusNext: 'Next number',
+    focusAgain: 'Again',
+    focusClose: 'Close',
+    focusDone: 'Done! Your time: {0}',
+    focusNewBest: 'A new best time for this setup.',
+    focusPrevBest: 'Best time: {0}',
+    wnFocusTitle: 'Focus exercises',
+    wnFocusBody: 'A new button opens a set of focus exercises: find the numbers in order on turning rings or on a classic Schulte table. Choose how many numbers you want, from 20 to 100.'
+});
+Object.assign(translations.fa, {
+    ariaFocus: 'تمرین‌های تمرکز',
+    ariaFocusStage: 'تمرین تمرکز',
+    focusTitle: 'تمرین‌های تمرکز',
+    focusCardRings: 'عددها روی حلقه‌های در حال چرخش',
+    focusCardGrid: 'عددها روی یک جدول ثابت',
+    focusBack: 'همه‌ی تمرین‌ها',
+    focusExLabel: 'تمرین',
+    focusExRings: 'حلقه‌های چرخان',
+    focusExGrid: 'جدول شولته',
+    focusDescRings: 'عددها روی حلقه‌هایی که آرام می‌چرخند قرار دارند. از ۱ شروع کنید و به ترتیب پیدایشان کنید.',
+    focusDescGrid: 'عددها روی یک جدول ثابت پخش شده‌اند. از ۱ شروع کنید و به ترتیب پیدایشان کنید.',
+    focusCountLabel: 'تعداد عددها',
+    focusSpeedLabel: 'سرعت چرخش',
+    focusSpeedStill: 'ثابت',
+    focusSpeedSlow: 'آرام',
+    focusSpeedMedium: 'متوسط',
+    focusSpeedFast: 'تند',
+    focusShowTimer: 'نمایش زمان',
+    focusBest: 'بهترین زمان این تنظیمات: {0}',
+    focusBlockedNote: 'یک مدیتیشن یا تمرین تنفس در جریان است. پس از پایان آن می‌توانید تمرین تمرکز را شروع کنید.',
+    focusStart: 'شروع تمرین',
+    focusNext: 'عدد بعدی',
+    focusAgain: 'دوباره',
+    focusClose: 'بستن',
+    focusDone: 'تمام شد! زمان شما: {0}',
+    focusNewBest: 'بهترین زمان تازه برای این تنظیمات.',
+    focusPrevBest: 'بهترین زمان: {0}',
+    wnFocusTitle: 'تمرین‌های تمرکز',
+    wnFocusBody: 'دکمه‌ی تازه‌ای مجموعه‌ای از تمرین‌های تمرکز را باز می‌کند: پیدا کردن عددها به ترتیب روی حلقه‌های چرخان یا روی جدول کلاسیک شولته. تعداد عددها را از ۲۰ تا ۱۰۰ خودتان انتخاب کنید.'
 });
 
 // متغیرهای مربوط به پخش صدا
@@ -569,9 +653,9 @@ function imageUrl(name) {
 let currentImageIndex = Math.floor(Math.random() * images.length); // شروع با عکس تصادفی
 let bgIntervalTime = 60000; // پیش‌فرض 60 ثانیه
 let bgIntervalId = null;
-let bgMode = 'single'; // 'single' | 'rotation' | 'kaleidoscope' | 'kaleidoscope-soft' | 'galaxy' | 'ocean' | 'merger' | 'candle'
+let bgMode = 'single'; // 'single' | 'rotation' | 'kaleidoscope' | 'kaleidoscope-soft' | 'galaxy' | 'ocean' | 'merger' | 'candle' | 'yinyang'
 const KALEIDO_MODES = ['kaleidoscope', 'kaleidoscope-soft']; // زیبابین نرم = همان، بدون مثلث‌ها
-const CANVAS_MODES = KALEIDO_MODES.concat('galaxy', 'ocean', 'merger', 'candle'); // حالت‌هایی که تصویر ندارند
+const CANVAS_MODES = KALEIDO_MODES.concat('galaxy', 'ocean', 'merger', 'candle', 'yinyang'); // حالت‌هایی که تصویر ندارند
 let imagesLoaded = new Set(); // ذخیره تصاویری که لود شده‌اند
 let bgImageRequested = false; // تصویر پس‌زمینه‌ی فعلی درخواست شده؟ (در حالت‌های canvas لازم نیست)
 let bgImageDeferred = true;   // تا پایان راه‌اندازی صبر کن (لینک اشتراکی ممکن است حالت/تصویر را عوض کند)
@@ -686,6 +770,7 @@ function updateAllTexts() {
         bgModeSelect.options[5].text = t.bgModeOcean;
         bgModeSelect.options[6].text = t.bgModeMerger;
         bgModeSelect.options[7].text = t.bgModeCandle;
+        bgModeSelect.options[8].text = t.bgModeYinyang;
     }
 }
 
@@ -3949,6 +4034,404 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ============================================
+// پس‌زمینه‌ی «یین و یانگ» (WebGL، ذره‌ای)
+// دو دایره (سفید و سیاه) با فاصله از هم؛ از خطی بینشان فوتون‌هایی گسیل می‌شوند.
+// کل مجموعه می‌چرخد، پس ذره‌ها که در خط مستقیم می‌روند عقب می‌مانند، پخش می‌شوند و
+// بازوی مارپیچیِ سفید می‌سازند که رو به انتها باریک و محو می‌شود.
+// هر ذره فقط از زمان و شناسه‌ی خودش محاسبه می‌شود (بدون شبیه‌سازی).
+// ============================================
+
+let yinyangCanvas = document.getElementById('yinyangCanvas');
+const YY_GL_PIXELS = 1300000;
+const YY_FRAME_MS = 1000 / 60 - 2;
+const YY_TURN = 1.31;          // رادیان بر ثانیه، ساعت‌گرد (~۴٫۸ ثانیه برای یک دور)
+const YY_SIZE = 0.14;          // واحد طول (فاصله‌ی دو دایره) نسبت به ضلع کوتاه صفحه
+const YY_LIFE = 5.0;           // عمر هر فوتون (ثانیه)
+// چارچوب مجموعه (مثل مرجع): محور چرخش و مرکز تولید ذره‌ها وسط دو دایره است؛ سفید در (-0.5,0) و سیاه در (+0.5,0)
+const YY_W = -0.50;            // دایره‌ی سفید روی محور
+const YY_K = 0.50;             // دایره‌ی سیاه روی محور
+const YY_LR = 0.62;            // شعاع نیم‌دیسک گسیل دور دایره‌ی سیاه (قوسش رو به دایره‌ی سفید)
+let yyW = 0;
+let yyH = 0;
+let yyRaf = 0;
+let yyLastTs = 0;
+let yyElapsed = 6;
+let yyActive = false;
+let yyMode = '';               // '' | 'gl' | '2d'
+let yyGL = null;
+let yyCtx = null;
+let yyData = null;             // Float32Array: phase, r, r, r, r, bright
+let yyCount = 0;
+
+function yyBuild() {
+    const small = Math.min(window.innerWidth, window.innerHeight) < 600;
+    const n = small ? 20000 : 40000;
+    const arr = new Float32Array(n * 6);
+    for (let i = 0; i < n; i++) {
+        const o = i * 6;
+        arr[o] = (i + Math.random()) / n;          // فاز یکنواخت: سن‌ها همیشه یکدست پخش‌اند
+        arr[o + 1] = Math.random();
+        arr[o + 2] = Math.random();
+        arr[o + 3] = Math.random();
+        arr[o + 4] = Math.random();
+        arr[o + 5] = 0.55 + 0.45 * Math.random();
+    }
+    yyData = arr;
+    yyCount = n;
+}
+
+const YY_BG_VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+const YY_BG_FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uRes;
+uniform vec2 uEye;     // مرکز دایره‌ی سفید (پیکسل، نسبت به مرکز، y رو به بالا)
+uniform float uScale;  // واحد طول به پیکسل
+uniform float uTime;
+
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 q = gl_FragCoord.xy - 0.5 * uRes;
+    float r = length((q - uEye) / uScale);
+    float pulse = 1.0 + 0.06 * sin(uTime * 1.3);
+    float core = 0.85 * (1.0 - smoothstep(0.125, 0.17, r));   // هم‌اندازه با حفره‌ی سیاه، با لبه‌ی نرم و نور ملایم
+    float glow = 0.08 * exp(-r * r / 0.03);
+    vec3 col = vec3(0.94, 0.97, 1.0) * (core + glow) * pulse;
+    col += vec3(0.006, 0.007, 0.012);
+    col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) / 255.0;
+    gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const YY_PT_VERT = `
+attribute vec2 aPos;    // x: فاز، y: عدد تصادفی ثابت
+attribute vec4 aR;      // سه عدد تصادفی ثابت، روشنایی
+uniform vec2 uRes;
+uniform float uTime;
+uniform float uTheta;   // زاویه‌ی فعلی مجموعه (رادیان، منفی = ساعت‌گرد)
+uniform float uScale;
+uniform float uPx;
+uniform float uLife;
+uniform float uOm;
+uniform vec2 uK;        // دایره‌ی سیاه (واحد طول)
+uniform vec2 uW;        // دایره‌ی سفید
+uniform vec3 uLine;     // دایره‌ی سیاه در چارچوب مجموعه (x, y) و جهت قوس گسیل (z)
+varying float vA;
+varying float vAng;
+float h(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+void main() {
+    float cyc = uTime / uLife + aPos.x;
+    float k = floor(cyc);
+    float a01 = cyc - k;
+    float age = a01 * uLife;
+    float seed = aPos.y * 53.0 + mod(k, 997.0) * 7.31 + aR.x * 19.0;
+    float r1 = h(seed);
+    float r2 = h(seed + 1.7);
+    float r3 = h(seed + 3.1);
+    float r4 = h(seed + 5.9);
+    float r5 = h(seed + 8.3);
+    // گسیل از نیم‌دیسک دور دایره‌ی سیاه (قوس رو به دایره‌ی سفید)
+    // ۳۰٪ ذره‌ها از قوس پرنوری گسیل می‌شوند که از نقطه‌ی میانی دو دایره رد می‌شود (پشته‌ی روشن)،
+    // بقیه از دیسک کامل دور دایره‌ی سیاه (سر گرد)
+    float crest = step(0.80, h(seed + 11.3));
+    float ba = uLine.z + (r2 - 0.5) * mix(6.2832, 1.3, crest);
+    float rs = mix(${YY_LR.toFixed(3)} * sqrt(r1), 0.42 + (r1 - 0.5) * 0.10, crest);
+    vec2 P = uLine.xy + rs * vec2(cos(ba), sin(ba));
+    // سر از سمت دایره‌ی سفید کمی قبل از محور چرخش بریده می‌شود (لبه‌ی تیزِ پشته)؛ نقطه‌های آن طرف قرینه می‌شوند
+    P.x = abs(P.x - 0.10) + 0.10;
+    float rho0 = length(P);
+    float psi0 = atan(P.y, P.x) + (r4 - 0.5) * 0.30;
+    // حرکت دایره‌ای: ذره چرخش را با سرعت زاویه‌ای m*Ω ادامه می‌دهد و همزمان به بیرون می‌رود.
+    // m از ۰ تا ~۰٫۹ پخش است: بعضی ذره‌ها کنار خط می‌مانند (سر و پشته‌ی روشن)، بعضی عقب می‌مانند و
+    // بدنه‌ی پهن را می‌سازند. ذره‌های دورتر کم‌نورتر و ریزترند، پس انتها نازک و محو می‌شود.
+    float m = 0.95 * pow(r5, 0.6);   // بیشتر ذره‌ها نزدیک سر می‌مانند → سر و پشته پرتر
+    float vr = 0.15 + 0.50 * pow(r3, 1.2);    // فقط رو به بیرون؛ مارپیچ باز می‌شود و دور مرکز انباشته نمی‌شود
+    float rho = rho0 + vr * age;
+    float th = uTheta + (1.0 - m) * uOm * age + psi0;
+    float c = cos(th);
+    float s = sin(th);
+    vec2 p = rho * vec2(c, s);
+    p += 0.006 * vec2(sin(uTime * 0.9 + aR.y * 40.0), cos(uTime * 0.7 + aR.z * 40.0));
+    vec2 v = vr * vec2(c, s) + rho * m * uOm * vec2(s, -c);
+    vec2 q = p * uScale;
+    gl_Position = vec4(q.x * 2.0 / uRes.x, q.y * 2.0 / uRes.y, 0.0, 1.0);
+    gl_PointSize = uPx * 3.4 * (0.7 + 0.7 * aR.y) * (1.0 - 0.45 * a01);
+    vAng = atan(v.y, v.x);
+    float f = 1.0 - a01;
+    float tw = 0.78 + 0.22 * sin(uTime * (1.5 + 2.0 * aR.z) + aR.x * 50.0);
+    vA = aR.w * 0.85 * (1.0 + 0.8 * crest) * pow(f, 1.1) * smoothstep(0.0, 0.025, a01) * tw
+        * smoothstep(0.135, 0.175, length(p - uK)) * smoothstep(0.14, 0.19, length(p - uW));
+}
+`;
+const YY_PT_FRAG = `
+precision mediump float;
+varying float vA;
+varying float vAng;
+void main() {
+    vec2 c = gl_PointCoord * 2.0 - 1.0;
+    if (dot(c, c) > 1.0) discard;
+    float ca = cos(vAng);
+    float sa = sin(vAng);
+    float u = c.x * ca - c.y * sa;
+    float v = c.x * sa + c.y * ca;
+    float a = exp(-(u * u * 10.0 + v * v * 30.0)) * vA * 1.1;
+    gl_FragColor = vec4(vec3(0.92, 0.95, 1.0) * a, 1.0);
+}
+`;
+
+function yyReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function yyInitGL() {
+    let gl = null;
+    try {
+        const opts = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' };
+        gl = yinyangCanvas.getContext('webgl', opts) || yinyangCanvas.getContext('experimental-webgl', opts);
+    } catch (err) {
+        gl = null;
+    }
+    if (!gl) return null;
+    const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            console.warn('yinyang shader:', gl.getShaderInfoLog(s));
+            return null;
+        }
+        return s;
+    };
+    const link = (vsSrc, fsSrc, attribs) => {
+        const vs = compile(gl.VERTEX_SHADER, vsSrc);
+        const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return null;
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        attribs.forEach((n, i) => gl.bindAttribLocation(prog, i, n));
+        gl.linkProgram(prog);
+        return gl.getProgramParameter(prog, gl.LINK_STATUS) ? prog : null;
+    };
+    const bg = link(YY_BG_VERT, YY_BG_FRAG, ['p']);
+    const pt = link(YY_PT_VERT, YY_PT_FRAG, ['aPos', 'aR']);
+    if (!bg || !pt) return null;
+    if (!yyData) yyBuild();
+    const tri = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, tri);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const pts = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, pts);
+    gl.bufferData(gl.ARRAY_BUFFER, yyData, gl.STATIC_DRAW);
+    const u = (p, n) => gl.getUniformLocation(p, n);
+    return {
+        gl, bg, pt, tri, pts,
+        bgRes: u(bg, 'uRes'), bgEye: u(bg, 'uEye'), bgScale: u(bg, 'uScale'), bgTime: u(bg, 'uTime'),
+        ptRes: u(pt, 'uRes'), ptTime: u(pt, 'uTime'), ptTheta: u(pt, 'uTheta'), ptScale: u(pt, 'uScale'),
+        ptPx: u(pt, 'uPx'), ptLife: u(pt, 'uLife'), ptOm: u(pt, 'uOm'), ptK: u(pt, 'uK'), ptW: u(pt, 'uW'), ptLine: u(pt, 'uLine')
+    };
+}
+
+function yyResize() {
+    if (!yinyangCanvas) return;
+    if (!yyMode) {
+        yyGL = yyInitGL();
+        if (yyGL) {
+            yyMode = 'gl';
+            yinyangCanvas.addEventListener('webglcontextlost', (e) => {
+                e.preventDefault();
+                cancelAnimationFrame(yyRaf);
+            });
+            yinyangCanvas.addEventListener('webglcontextrestored', () => {
+                yyGL = yyInitGL();
+                if (yyGL && yyActive) startYinyang();
+            });
+        } else {
+            yyMode = '2d';
+            if (!yyData) yyBuild();
+            // روی بومی که WebGL گرفته نمی‌شود 2D ساخت؛ بوم تازه جایگزین می‌شود
+            const fresh = yinyangCanvas.cloneNode(false);
+            yinyangCanvas.replaceWith(fresh);
+            yinyangCanvas = fresh;
+        }
+    }
+    const cssW = window.innerWidth;
+    const cssH = window.innerHeight;
+    const scale = Math.min(Math.min(window.devicePixelRatio || 1, 1.5), Math.sqrt(YY_GL_PIXELS / Math.max(1, cssW * cssH)));
+    yyW = Math.max(2, Math.round(cssW * scale));
+    yyH = Math.max(2, Math.round(cssH * scale));
+    yinyangCanvas.width = yyW;
+    yinyangCanvas.height = yyH;
+    if (yyMode === '2d') yyCtx = yinyangCanvas.getContext('2d');
+}
+
+function yyPose() {
+    const t = yyElapsed;
+    const theta = -t * YY_TURN;
+    const c = Math.cos(theta);
+    const s = Math.sin(theta);
+    const scale = YY_SIZE * Math.min(yyW, yyH);
+    const px = Math.max(1.6, Math.min(yyW, yyH) / 520);
+    return { t, theta, scale, px, c, s,
+        kx: YY_K * c, ky: YY_K * s,                    // دایره‌ی سیاه (واحد طول)
+        wx: YY_W * c, wy: YY_W * s };                  // دایره‌ی سفید
+}
+
+function yyDraw() {
+    if (yyMode === '2d') {
+        yyDraw2D();
+        return;
+    }
+    if (!yyGL) return;
+    const o = yyGL;
+    const gl = o.gl;
+    const k = yyPose();
+    gl.viewport(0, 0, yyW, yyH);
+    // پس‌زمینه + دایره‌ی سفید
+    gl.disable(gl.BLEND);
+    gl.useProgram(o.bg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.tri);
+    gl.enableVertexAttribArray(0);
+    gl.disableVertexAttribArray(1);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(o.bgRes, yyW, yyH);
+    gl.uniform2f(o.bgEye, k.wx * k.scale, k.wy * k.scale);
+    gl.uniform1f(o.bgScale, k.scale);
+    gl.uniform1f(o.bgTime, k.t % 5000);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // فوتون‌ها (جمع‌شونده)
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(o.pt);
+    gl.bindBuffer(gl.ARRAY_BUFFER, o.pts);
+    gl.enableVertexAttribArray(0);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 24, 8);
+    gl.uniform2f(o.ptRes, yyW, yyH);
+    gl.uniform1f(o.ptTime, k.t);
+    gl.uniform1f(o.ptTheta, k.theta);
+    gl.uniform1f(o.ptScale, k.scale);
+    gl.uniform1f(o.ptPx, k.px);
+    gl.uniform1f(o.ptLife, YY_LIFE);
+    gl.uniform1f(o.ptOm, YY_TURN);
+    gl.uniform2f(o.ptK, k.kx, k.ky);
+    gl.uniform2f(o.ptW, k.wx, k.wy);
+    gl.uniform3f(o.ptLine, YY_K, 0, Math.PI);
+    gl.drawArrays(gl.POINTS, 0, yyCount);
+}
+
+// ---------- نسخه‌ی Canvas 2D (پشتیبان، وقتی WebGL نیست) ----------
+
+function yyHash(x) {
+    const v = Math.sin(x * 127.1) * 43758.5453;
+    return v - Math.floor(v);
+}
+
+function yyDraw2D() {
+    const c = yyCtx;
+    if (!c || !yyData) return;
+    const k = yyPose();
+    const W = yyW;
+    const H = yyH;
+    c.fillStyle = '#020204';
+    c.fillRect(0, 0, W, H);
+    const cx = W / 2;
+    const cy = H / 2;
+    const step = Math.max(1, Math.round(yyCount / 7000));   // کمتر ذره، چون 2D کندتر است
+    const d = yyData;
+    for (let i = 0; i < yyCount; i += step) {
+        const o = i * 6;
+        const cyc = k.t / YY_LIFE + d[o];
+        const kk = Math.floor(cyc);
+        const a01 = cyc - kk;
+        const age = a01 * YY_LIFE;
+        const seed = d[o + 1] * 53 + (kk % 997) * 7.31 + d[o + 2] * 19;
+        const crest = yyHash(seed + 11.3) >= 0.8;
+        const ba = Math.PI + (yyHash(seed + 1.7) - 0.5) * (crest ? 1.3 : 2 * Math.PI);
+        const rs = crest ? 0.42 + (yyHash(seed) - 0.5) * 0.1 : YY_LR * Math.sqrt(yyHash(seed));
+        const px0 = Math.abs(YY_K + rs * Math.cos(ba) - 0.1) + 0.1;
+        const py0 = rs * Math.sin(ba);
+        const psi0 = Math.atan2(py0, px0) + (yyHash(seed + 5.9) - 0.5) * 0.3;
+        const m = 0.95 * Math.pow(yyHash(seed + 8.3), 0.6);
+        const vr = 0.15 + 0.5 * Math.pow(yyHash(seed + 3.1), 1.2);
+        const rho = Math.hypot(px0, py0) + vr * age;
+        const th = k.theta + (1 - m) * YY_TURN * age + psi0;
+        const x = rho * Math.cos(th);
+        const y = rho * Math.sin(th);
+        if (Math.hypot(x - k.kx, y - k.ky) < 0.155 || Math.hypot(x - k.wx, y - k.wy) < 0.16) continue;
+        const al = d[o + 5] * Math.pow(1 - a01, 1.1) * 0.8;
+        const s = k.px * 1.6 * (1 - 0.45 * a01);
+        c.fillStyle = 'rgba(235,242,255,' + al.toFixed(3) + ')';
+        c.fillRect(cx + x * k.scale - s / 2, cy - y * k.scale - s / 2, s, s);
+    }
+    const ex = cx + k.wx * k.scale;
+    const ey = cy - k.wy * k.scale;
+    const glow = c.createRadialGradient(ex, ey, 0, ex, ey, k.scale * 0.3);
+    glow.addColorStop(0, 'rgba(240,247,255,0.85)');
+    glow.addColorStop(0.42, 'rgba(240,247,255,0.83)');
+    glow.addColorStop(0.6, 'rgba(225,235,255,0.04)');
+    glow.addColorStop(1, 'rgba(200,215,255,0)');
+    c.fillStyle = glow;
+    c.fillRect(ex - k.scale * 0.3, ey - k.scale * 0.3, k.scale * 0.6, k.scale * 0.6);
+}
+
+function yyFrame(ts) {
+    if (!yyActive) return;
+    yyRaf = requestAnimationFrame(yyFrame);
+    if (!yyLastTs) yyLastTs = ts;
+    const dt = ts - yyLastTs;
+    if (dt < YY_FRAME_MS) return;
+    yyLastTs = ts;
+    yyElapsed += Math.min(dt, 100) / 1000;
+    yyDraw();
+}
+
+function startYinyang() {
+    if (!yinyangCanvas) return;
+    yyActive = true;
+    yinyangCanvas.hidden = false;
+    backgroundImage.style.visibility = 'hidden';
+    yyResize();
+    yyDraw();
+    cancelAnimationFrame(yyRaf);
+    yyLastTs = 0;
+    // با «کاهش حرکت» فقط یک فریم ثابت رسم می‌شود
+    if (!yyReducedMotion() && !document.hidden) {
+        yyRaf = requestAnimationFrame(yyFrame);
+    }
+}
+
+function stopYinyang() {
+    yyActive = false;
+    cancelAnimationFrame(yyRaf);
+    if (yinyangCanvas) yinyangCanvas.hidden = true;
+}
+
+window.addEventListener('resize', () => {
+    if (!yyActive) return;
+    yyResize();
+    yyDraw();
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (!yyActive) return;
+    cancelAnimationFrame(yyRaf);
+    if (!document.hidden && !yyReducedMotion()) {
+        yyLastTs = 0;
+        yyRaf = requestAnimationFrame(yyFrame);
+    }
+});
+
+// ============================================
 // توابع مدیریت پخش صدا
 // ============================================
 
@@ -4177,6 +4660,7 @@ function applyBgMode(mode) {
     stopOcean();
     stopMerger();
     stopCandle();
+    stopYinyang();
     if (KALEIDO_MODES.includes(bgMode)) {
         kaleidoShards = bgMode === 'kaleidoscope';
         startKaleidoscope();
@@ -4188,6 +4672,8 @@ function applyBgMode(mode) {
         startMerger();
     } else if (bgMode === 'candle') {
         startCandle();
+    } else if (bgMode === 'yinyang') {
+        startYinyang();
     } else {
         // از حالت canvas به حالت تصویر برگشته‌ایم و تصویر هنوز بارگذاری نشده
         ensureBackgroundImage();
@@ -5631,6 +6117,7 @@ const BREATH_PATTERNS = {
     calm:     { times: [4, 0, 6, 0] },
     exhale:   { times: [4, 0, 8, 0] },
     sigh:     { sigh: true },        // دم ۲ + دم کوتاه ۱ + بازدم ۶
+    nadi:     { nadi: true },        // نادی شودانا: دم چپ ۴، بازدم راست ۶، دم راست ۴، بازدم چپ ۶
     custom:   { times: [4, 4, 4, 4] }
 };
 const BREATH_FIELDS = ['in', 'hold1', 'out', 'hold2'];
@@ -5664,6 +6151,7 @@ const breathCountEl = document.getElementById('breathCount');
 const breathRoundEl = document.getElementById('breathRound');
 const breathStopBtn = document.getElementById('breathStopBtn');
 const breathDoneEl = document.getElementById('breathDone');
+const nadiGuide = document.getElementById('nadiGuide');
 
 const breathSettings = {
     pattern: 'box',
@@ -5707,6 +6195,15 @@ function buildBreathPhases(pattern, times) {
             { kind: 'in', dur: 2, to: 0.85 },
             { kind: 'in2', dur: 1, to: BREATH_SCALE_MAX },
             { kind: 'out', dur: 6, to: BREATH_SCALE_MIN }
+        ];
+    }
+    if (BREATH_PATTERNS[pattern].nadi) {
+        // یک دور = یک بار از هر دو سوراخ بینی؛ بدون نگه‌داشت، برای شروع امن
+        return [
+            { kind: 'inL', dur: 4, to: BREATH_SCALE_MAX },
+            { kind: 'outR', dur: 6, to: BREATH_SCALE_MIN },
+            { kind: 'inR', dur: 4, to: BREATH_SCALE_MAX },
+            { kind: 'outL', dur: 6, to: BREATH_SCALE_MIN }
         ];
     }
     const [inT, h1, outT, h2] = times;
@@ -5796,6 +6293,8 @@ function renderBreathPanel() {
     // خلاصه‌ی زمان‌ها
     if (BREATH_PATTERNS[pattern].sigh) {
         breathTimingEl.textContent = `${bt('breathIn')} ${fmtNum(2)} + ${fmtNum(1)} · ${bt('breathOut')} ${fmtNum(6)}`;
+    } else if (BREATH_PATTERNS[pattern].nadi) {
+        breathTimingEl.textContent = `${bt('breathIn')} ${fmtNum(4)}  •  ${bt('breathOut')} ${fmtNum(6)}  •  ${bt('breathNadiAlt')}`;
     } else {
         const [a, h1, b, h2] = getBreathTimes();
         const parts = [`${bt('breathIn')} ${fmtNum(a)}`];
@@ -5903,13 +6402,24 @@ function renderBreathRound() {
 
 function enterBreathPhase() {
     const phase = breath.phases[breath.phaseIdx];
-    const labels = { in: 'breathPhaseIn', in2: 'breathPhaseIn2', hold: 'breathPhaseHold', out: 'breathPhaseOut' };
+    const labels = {
+        in: 'breathPhaseIn', in2: 'breathPhaseIn2', hold: 'breathPhaseHold', out: 'breathPhaseOut',
+        inL: 'breathPhaseInL', inR: 'breathPhaseInR', outL: 'breathPhaseOutL', outR: 'breathPhaseOutR'
+    };
     breathPhaseEl.textContent = bt(labels[phase.kind]);
     const holding = phase.kind === 'hold';
     breathCircle.classList.toggle('holding', holding);
     // در نگه‌داشت دایره ثابت می‌ماند؛ در دم و بازدم در طول فاز بزرگ/کوچک می‌شود
     if (!holding) setCircle(phase.to, phase.dur);
+    // نادی شودانا: سوراخ باز و جهت هوا (inL → باز: چپ، هوا: دم)
+    if (/^(in|out)[LR]$/.test(phase.kind)) setNadiGuide(phase.kind.slice(-1), phase.kind.slice(0, -1));
     renderBreathRound();
+}
+
+// open: 'L' | 'R' (سوراخ باز؛ آن طرف دیگر با انگشت بسته است)، flow: 'in' | 'out' | ''
+function setNadiGuide(open, flow) {
+    nadiGuide.dataset.open = open;
+    nadiGuide.dataset.flow = flow;
 }
 
 function startBreathing() {
@@ -5977,6 +6487,10 @@ function beginBreath() {
     breathRoundEl.textContent = '';
     breathPhaseEl.textContent = bt('breathPrep');
     breathCircle.classList.remove('holding');
+    const nadi = !!BREATH_PATTERNS[pattern].nadi;
+    breathStage.classList.toggle('nadi', nadi);
+    nadiGuide.hidden = !nadi;
+    if (nadi) setNadiGuide('L', ''); // آماده‌شدن: شست روی سوراخ راست
     setCircle(BREATH_SCALE_MIN, 0);
     breathCircle.getBoundingClientRect(); // اعمال فوری حالت اولیه، قبل از انیمیشن
     breathCountEl.textContent = fmtNum(Math.ceil(BREATH_PREP_MS / 1000));
@@ -6065,6 +6579,351 @@ loadBreathSettings();
 renderBreathPanel();
 
 // ============================================
+// تمرین‌های تمرکز (حلقه‌های چرخان، جدول شولته)
+// ============================================
+// عددهای ۱ تا N پخش می‌شوند و کاربر باید به ترتیب لمسشان کند.
+// لینک: ?focus=rings|grid&count=20..100&speed=still|slow|medium|fast&timer=1
+const FOCUS_MIN = 20;
+const FOCUS_MAX = 100;
+const FOCUS_SPEEDS = { still: 0, slow: 90, medium: 50, fast: 28 }; // ثانیه برای یک دور کامل حلقه‌ی اول
+const FOCUS_EXERCISES = ['rings', 'grid'];
+const FOCUS_KEY = 'calm-focus';
+const FOCUS_BEST_KEY = 'calm-focus-best';
+
+const focusIcon = document.getElementById('focusIcon');
+const focusOverlay = document.getElementById('focusOverlay');
+const closeFocusPanel = document.getElementById('closeFocusPanel');
+const focusCards = document.querySelectorAll('#focusHub .focus-card');
+const focusHub = document.getElementById('focusHub');
+const focusSettingsView = document.getElementById('focusSettings');
+const focusBackBtn = document.getElementById('focusBackBtn');
+const focusPanelTitle = document.getElementById('focusPanelTitle');
+let focusView = 'hub'; // 'hub' = فهرست تمرین‌ها، 'settings' = تنظیمات تمرین انتخاب‌شده
+const focusSpeedBtns = document.querySelectorAll('#focusSpeeds .session-chip');
+const focusSpeedRow = document.getElementById('focusSpeedRow');
+const focusCountInput = document.getElementById('focusCount');
+const focusCountVal = document.getElementById('focusCountVal');
+const focusTimerChip = document.getElementById('focusTimerChip');
+const focusDescEl = document.getElementById('focusDesc');
+const focusBestEl = document.getElementById('focusBest');
+const focusBlockedNote = document.getElementById('focusBlockedNote');
+const focusStartBtn = document.getElementById('focusStartBtn');
+const focusStage = document.getElementById('focusStage');
+const focusTop = focusStage.querySelector('.focus-top');
+const focusBoard = document.getElementById('focusBoard');
+const focusNextNum = document.getElementById('focusNextNum');
+const focusTimeEl = document.getElementById('focusTime');
+const focusStopBtn = document.getElementById('focusStopBtn');
+const focusResult = document.getElementById('focusResult');
+const focusResultTitle = document.getElementById('focusResultTitle');
+const focusResultBest = document.getElementById('focusResultBest');
+const focusAgainBtn = document.getElementById('focusAgainBtn');
+const focusCloseBtn = document.getElementById('focusCloseBtn');
+
+const focusReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let focusSettings = { exercise: 'rings', count: 40, speed: focusReducedMotion ? 'still' : 'slow', showTimer: false };
+const focusRun = { state: 'idle', next: 1, total: 0, startAt: 0, tickId: null };
+
+const clampFocusCount = (v) => Math.min(FOCUS_MAX, Math.max(FOCUS_MIN, Math.round(Number(v)) || 40));
+
+function loadFocusSettings() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FOCUS_KEY) || 'null');
+        if (!saved) return;
+        if (FOCUS_EXERCISES.includes(saved.exercise)) focusSettings.exercise = saved.exercise;
+        if (saved.count) focusSettings.count = clampFocusCount(saved.count);
+        if (saved.speed in FOCUS_SPEEDS) focusSettings.speed = saved.speed;
+        focusSettings.showTimer = saved.showTimer === true;
+    } catch (e) { /* ذخیره‌سازی بسته یا داده‌ی خراب */ }
+}
+
+function saveFocusSettings() {
+    try { localStorage.setItem(FOCUS_KEY, JSON.stringify(focusSettings)); } catch (e) { /* ignore */ }
+}
+
+const focusBestId = () => `${focusSettings.exercise}-${focusSettings.count}-${focusSettings.exercise === 'rings' ? focusSettings.speed : 'still'}`;
+
+function readFocusBest() {
+    try {
+        const all = JSON.parse(localStorage.getItem(FOCUS_BEST_KEY) || '{}');
+        const v = all && all[focusBestId()];
+        return typeof v === 'number' ? v : null;
+    } catch (e) { return null; }
+}
+
+function writeFocusBest(seconds) {
+    try {
+        const all = JSON.parse(localStorage.getItem(FOCUS_BEST_KEY) || '{}') || {};
+        all[focusBestId()] = seconds;
+        localStorage.setItem(FOCUS_BEST_KEY, JSON.stringify(all));
+    } catch (e) { /* ignore */ }
+}
+
+function renderFocusPanel() {
+    const inSettings = focusView === 'settings';
+    focusHub.hidden = inSettings;
+    focusSettingsView.hidden = !inSettings;
+    focusPanelTitle.textContent = bt(inSettings ? (focusSettings.exercise === 'rings' ? 'focusExRings' : 'focusExGrid') : 'focusTitle');
+    focusSpeedBtns.forEach(b => {
+        const on = b.dataset.speed === focusSettings.speed;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
+    focusSpeedRow.hidden = focusSettings.exercise !== 'rings';
+    focusCountInput.value = focusSettings.count;
+    focusCountVal.textContent = fmtNum(focusSettings.count);
+    focusTimerChip.classList.toggle('active', focusSettings.showTimer);
+    focusTimerChip.setAttribute('aria-pressed', String(focusSettings.showTimer));
+    focusDescEl.textContent = bt(focusSettings.exercise === 'rings' ? 'focusDescRings' : 'focusDescGrid');
+
+    const best = readFocusBest();
+    focusBestEl.hidden = best === null;
+    if (best !== null) focusBestEl.textContent = bt('focusBest').replace('{0}', formatBreathTotal(best));
+
+    const blocked = session.state !== 'idle' || breath.state !== 'idle';
+    focusBlockedNote.hidden = !blocked;
+    focusStartBtn.disabled = blocked;
+}
+
+// ---------- ساخت صفحه ----------
+
+function shuffledNumbers(n) {
+    const arr = Array.from({ length: n }, (_, i) => i + 1);
+    for (let i = n - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function makeFocusNum(value) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'focus-num';
+    b.dataset.n = String(value);
+    b.textContent = localizeDigits(String(value));
+    return b;
+}
+
+// اندازه‌ها همه کسری از ضلع صفحه (S) هستند
+function layoutRings(n) {
+    const R0 = 0.1, RMAX = 0.43;
+    let best = null;
+    for (let k = 2; k <= 8; k++) {
+        const radii = Array.from({ length: k }, (_, i) => R0 + (RMAX - R0) * i / (k - 1));
+        const sum = radii.reduce((a, b) => a + b, 0);
+        const arc = 2 * Math.PI * sum / n; // فاصله‌ی عددها روی حلقه
+        const gap = (RMAX - R0) / (k - 1); // فاصله‌ی حلقه‌ها
+        const score = Math.abs(Math.log(gap / arc));
+        if (!best || score < best.score) best = { score, radii, sum, size: Math.min(gap, arc) };
+    }
+    const counts = best.radii.map(r => Math.floor(n * r / best.sum));
+    let rest = n - counts.reduce((a, b) => a + b, 0);
+    for (let i = counts.length - 1; rest > 0; i = (i - 1 + counts.length) % counts.length, rest--) counts[i]++;
+    return { radii: best.radii, counts, size: best.size };
+}
+
+function buildFocusBoard() {
+    const n = focusSettings.count;
+    const order = shuffledNumbers(n);
+    focusBoard.textContent = '';
+    focusBoard.classList.toggle('focus-grid', focusSettings.exercise === 'grid');
+    focusBoard.classList.toggle('focus-rings', focusSettings.exercise === 'rings');
+
+    if (focusSettings.exercise === 'grid') {
+        const cols = Math.ceil(Math.sqrt(n));
+        focusBoard.style.setProperty('--cols', cols);
+        focusBoard.style.setProperty('--fs', (0.42 / cols).toFixed(4));
+        order.forEach(v => focusBoard.appendChild(makeFocusNum(v)));
+        return;
+    }
+
+    const { radii, counts, size } = layoutRings(n);
+    const base = FOCUS_SPEEDS[focusSettings.speed];
+    const d = size * 0.86;
+    focusBoard.style.setProperty('--d', d.toFixed(4));
+    focusBoard.style.setProperty('--fs', (d * 0.52).toFixed(4));
+    let idx = 0;
+    radii.forEach((r, i) => {
+        const ring = document.createElement('div');
+        ring.className = 'focus-ring';
+        ring.style.setProperty('--size', (r * 2).toFixed(4));
+        if (base > 0) {
+            ring.style.setProperty('--dur', (base * (1 + i * 0.3)).toFixed(1) + 's');
+            ring.style.setProperty('--dir', i % 2 ? 'reverse' : 'normal');
+            ring.classList.add('spin');
+        }
+        const offset = Math.random() * 360;
+        for (let j = 0; j < counts[i]; j++) {
+            const slot = document.createElement('div');
+            slot.className = 'focus-slot';
+            slot.style.setProperty('--a', ((offset + 360 * j / counts[i]) % 360).toFixed(2) + 'deg');
+            slot.appendChild(makeFocusNum(order[idx++]));
+            ring.appendChild(slot);
+        }
+        focusBoard.appendChild(ring);
+    });
+}
+
+// ---------- اجرا ----------
+
+function updateFocusTime() {
+    focusTimeEl.textContent = formatBreathTotal((performance.now() - focusRun.startAt) / 1000);
+}
+
+function beginFocus() {
+    if (focusRun.state === 'running' || session.state !== 'idle' || breath.state !== 'idle') return;
+    focusOverlay.classList.remove('show');
+    focusRun.state = 'running';
+    focusRun.next = 1;
+    focusRun.total = focusSettings.count;
+    focusNextNum.textContent = localizeDigits('1');
+    focusResult.hidden = true;
+    focusBoard.hidden = false;
+    focusStage.hidden = false;
+    focusTop.hidden = false;
+    focusTimeEl.hidden = !focusSettings.showTimer;
+    buildFocusBoard();
+    focusRun.startAt = performance.now();
+    updateFocusTime();
+    clearInterval(focusRun.tickId);
+    focusRun.tickId = setInterval(updateFocusTime, 500);
+    requestSessionWakeLock();
+    track('focus_start', { exercise: focusSettings.exercise, count: focusSettings.count, speed: focusSettings.speed });
+}
+
+function endFocus(completed) {
+    if (focusRun.state !== 'running') return;
+    clearInterval(focusRun.tickId);
+    focusRun.tickId = null;
+    focusRun.state = 'idle';
+    const seconds = (performance.now() - focusRun.startAt) / 1000;
+    if (session.state === 'idle' && breath.state === 'idle') releaseSessionWakeLock();
+
+    if (!completed) {
+        closeFocusStage();
+        track('focus_stopped', { exercise: focusSettings.exercise, count: focusSettings.count, reached: focusRun.next - 1 });
+        return;
+    }
+
+    const prev = readFocusBest();
+    const isBest = prev === null || seconds < prev;
+    if (isBest) writeFocusBest(seconds);
+    focusResultTitle.textContent = bt('focusDone').replace('{0}', formatBreathTotal(seconds));
+    focusResultBest.textContent = isBest
+        ? (prev === null ? '' : bt('focusNewBest'))
+        : bt('focusPrevBest').replace('{0}', formatBreathTotal(prev));
+    focusBoard.hidden = true;
+    focusTop.hidden = true;
+    focusResult.hidden = false;
+    focusAgainBtn.focus();
+    track('focus_complete', { exercise: focusSettings.exercise, count: focusSettings.count, speed: focusSettings.speed, seconds: Math.round(seconds) });
+}
+
+function closeFocusStage() {
+    focusStage.hidden = true;
+    focusBoard.textContent = '';
+    if (document.contains(focusIcon)) focusIcon.focus();
+}
+
+function handleFocusTap(btn) {
+    if (focusRun.state !== 'running' || btn.classList.contains('done')) return;
+    if (Number(btn.dataset.n) === focusRun.next) {
+        btn.classList.add('done');
+        focusRun.next++;
+        if (focusRun.next > focusRun.total) {
+            endFocus(true);
+        } else {
+            focusNextNum.textContent = localizeDigits(String(focusRun.next));
+        }
+    } else {
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 350);
+    }
+}
+
+// pointerdown: روی عدد در حال حرکت، click ممکن است گم شود؛ click فقط برای کیبورد (detail === 0)
+focusBoard.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.focus-num');
+    if (btn) handleFocusTap(btn);
+});
+focusBoard.addEventListener('click', (e) => {
+    const btn = e.target.closest('.focus-num');
+    if (btn && e.detail === 0) handleFocusTap(btn);
+});
+
+// ---------- پنل ----------
+
+focusIcon.addEventListener('click', () => {
+    focusView = 'hub';
+    renderFocusPanel();
+    focusOverlay.classList.add('show');
+    track('panel_open', { panel: 'focus' });
+});
+closeFocusPanel.addEventListener('click', () => focusOverlay.classList.remove('show'));
+focusOverlay.addEventListener('click', (e) => {
+    if (e.target === focusOverlay) focusOverlay.classList.remove('show');
+});
+setupDialogFocusTrap(focusOverlay);
+
+focusCards.forEach(c => c.addEventListener('click', () => {
+    focusSettings.exercise = c.dataset.ex;
+    saveFocusSettings();
+    focusView = 'settings';
+    renderFocusPanel();
+    focusBackBtn.focus();
+}));
+focusBackBtn.addEventListener('click', () => {
+    focusView = 'hub';
+    renderFocusPanel();
+    const current = Array.from(focusCards).find(c => c.dataset.ex === focusSettings.exercise);
+    if (current) current.focus();
+});
+focusSpeedBtns.forEach(b => b.addEventListener('click', () => {
+    focusSettings.speed = b.dataset.speed;
+    saveFocusSettings();
+    renderFocusPanel();
+}));
+focusCountInput.addEventListener('input', () => {
+    focusSettings.count = clampFocusCount(focusCountInput.value);
+    focusCountVal.textContent = fmtNum(focusSettings.count);
+});
+focusCountInput.addEventListener('change', () => {
+    saveFocusSettings();
+    renderFocusPanel();
+});
+focusTimerChip.addEventListener('click', () => {
+    focusSettings.showTimer = !focusSettings.showTimer;
+    saveFocusSettings();
+    renderFocusPanel();
+});
+focusStartBtn.addEventListener('click', beginFocus);
+focusStopBtn.addEventListener('click', () => endFocus(false));
+focusAgainBtn.addEventListener('click', () => {
+    focusRun.state = 'idle';
+    beginFocus();
+});
+focusCloseBtn.addEventListener('click', closeFocusStage);
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    focusOverlay.classList.remove('show');
+    if (focusRun.state === 'running') endFocus(false);
+    else if (!focusStage.hidden) closeFocusStage();
+});
+
+document.addEventListener('calm:languagechange', () => {
+    renderFocusPanel();
+    if (focusRun.state === 'running') {
+        focusBoard.querySelectorAll('.focus-num').forEach(b => { b.textContent = localizeDigits(b.dataset.n); });
+        focusNextNum.textContent = localizeDigits(String(focusRun.next));
+    }
+});
+
+loadFocusSettings();
+renderFocusPanel();
+
+// ============================================
 // لینک جلسه‌ی آماده (پارامترهای آدرس)
 // ============================================
 // نمونه‌ها:
@@ -6072,6 +6931,7 @@ renderBreathPanel();
 //   ?min=10&sound=river              مدیتیشن ۱۰ دقیقه‌ای با صدای رودخانه
 //   ?lang=en                         فقط زبان
 //   ?min=15&bg=kaleidoscope          مدیتیشن ۱۵ دقیقه‌ای با پس‌زمینه‌ی زیبابین
+// focus=rings|grid | count=20..100 | speed=still|slow|medium|fast | timer=1  تمرین تمرکز (مثلاً ?focus=rings&count=40&speed=slow)
 // breath=الگو | min=دقیقه | sound=Fire|Jungle|River|Sea|432Hz|528Hz|Whale52Hz|none | img=0..4 یا kaleidoscope یا kaleidoscope-soft (برای مدیتیشن و تنفس) | rounds=1..99 | lang=fa|en
 // تنظیمات فقط برای همین بازدید اعمال می‌شود (در localStorage ذخیره نمی‌شود)
 // و جلسه بعد از فشردن «شروع» شروع می‌شود، چون مرورگر بدون کلیک اجازه‌ی پخش صدا نمی‌دهد.
@@ -6114,9 +6974,21 @@ renderBreathPanel();
     // تنفس (اولویت بیشتر نسبت به مدیتیشن)
     const breathParam = params.get('breath');
     const minutes = parseInt(params.get('min'));
+    const focusParam = (params.get('focus') || '').toLowerCase();
     let launch = null;
 
-    if (breathParam && BREATH_PATTERNS[breathParam] && breathParam !== 'custom') {
+    if (FOCUS_EXERCISES.includes(focusParam)) {
+        focusSettings.exercise = focusParam;
+        if (params.get('count') !== null) focusSettings.count = clampFocusCount(params.get('count'));
+        const speedParam = (params.get('speed') || '').toLowerCase();
+        if (speedParam in FOCUS_SPEEDS) focusSettings.speed = speedParam;
+        if (params.get('timer') === '1') focusSettings.showTimer = true;
+        renderFocusPanel();
+        launch = () => {
+            if (breath.state !== 'idle' || session.state !== 'idle') return;
+            beginFocus();
+        };
+    } else if (breathParam && BREATH_PATTERNS[breathParam] && breathParam !== 'custom') {
         breathSettings.pattern = breathParam;
         const rounds = parseInt(params.get('rounds'));
         if (rounds >= BREATH_MIN_ROUNDS && rounds <= BREATH_MAX_ROUNDS) {
@@ -6145,7 +7017,11 @@ renderBreathPanel();
     if (launch) {
         // بعد از شنونده‌ی اصلی دکمه‌ی شروع اجرا می‌شود (overlay بسته و تایمر راه افتاده)
         startBtn.addEventListener('click', launch, { once: true });
-        track('shared_link_open', { kind: breathParam ? 'breath' : 'session' });
+        const src = params.get('src');
+        track('shared_link_open', {
+            kind: FOCUS_EXERCISES.includes(focusParam) ? 'focus' : breathParam ? 'breath' : 'session',
+            ...(src && /^[a-z0-9-]{1,60}$/.test(src) ? { src } : {})
+        });
     }
 })();
 
@@ -6162,6 +7038,7 @@ renderBreathPanel();
 const blogUrl = () => (currentLang === 'en' ? '/en/blog/' : '/blog/');
 
 const WHATS_NEW = [
+    { id: 5, titleKey: 'wnFocusTitle', bodyKey: 'wnFocusBody', badge: 'focusIcon', until: '2027-02-28' },
     { id: 4, titleKey: 'wnBlogTitle', bodyKey: 'wnBlogBody', linkKey: 'wnBlogLink', until: '2027-01-31' },
     { id: 3, titleKey: 'wnKaleidoTitle', bodyKey: 'wnKaleidoBody', badge: 'settingsIcon', until: '2027-01-31' },
     { id: 2, titleKey: 'wn432Title', bodyKey: 'wn432Body', badge: 'bgSoundsIcon', until: '2026-12-31' },

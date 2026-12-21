@@ -67,7 +67,7 @@
     </script>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=40">
+    <link rel="stylesheet" href="assets/css/style.css?v=46">
     
  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54a5c1f34bde403fb376d604168b982e"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -86,6 +86,7 @@
     <canvas class="kaleidoscope-canvas ocean-canvas" id="oceanCanvas" aria-hidden="true" hidden></canvas>
     <canvas class="kaleidoscope-canvas merger-canvas" id="mergerCanvas" aria-hidden="true" hidden></canvas>
     <canvas class="kaleidoscope-canvas candle-canvas" id="candleCanvas" aria-hidden="true" hidden></canvas>
+    <canvas class="kaleidoscope-canvas yinyang-canvas" id="yinyangCanvas" aria-hidden="true" hidden></canvas>
     
     <!-- Overlay شروع -->
     <div class="start-overlay" id="startOverlay">
@@ -240,6 +241,64 @@
                 </svg>
             </div>
         </div>
+        <!-- راهنمای تصویری نادی شودانا: کدام سوراخ بینی بسته است و هوا از کدام طرف می‌رود -->
+        <div class="nadi-guide" id="nadiGuide" aria-hidden="true" hidden>
+            <svg viewBox="0 0 200 160">
+                <defs>
+                    <linearGradient id="nadiSkin" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#dfe3ff" stop-opacity="0"></stop>
+                        <stop offset="0.35" stop-color="#d2d7ff" stop-opacity="0.3"></stop>
+                        <stop offset="0.75" stop-color="#bcc3ff" stop-opacity="0.78"></stop>
+                        <stop offset="1" stop-color="#a99fe6" stop-opacity="0.92"></stop>
+                    </linearGradient>
+                    <radialGradient id="nadiTip" cx="0.45" cy="0.4" r="0.6">
+                        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"></stop>
+                        <stop offset="1" stop-color="#c9cfff" stop-opacity="0"></stop>
+                    </radialGradient>
+                    <radialGradient id="nadiHole" cx="0.5" cy="0.35" r="0.7">
+                        <stop offset="0" stop-color="#17142e"></stop>
+                        <stop offset="1" stop-color="#3b3472"></stop>
+                    </radialGradient>
+                    <linearGradient id="nadiThumb" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#f4f5ff"></stop>
+                        <stop offset="1" stop-color="#b5b0ec"></stop>
+                    </linearGradient>
+                    <filter id="nadiGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"></feGaussianBlur>
+                        <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.55 0" result="g"></feColorMatrix>
+                        <feMerge><feMergeNode in="g"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                    </filter>
+                    <filter id="nadiSoft"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+                </defs>
+                <g filter="url(#nadiGlow)">
+                    <path fill="url(#nadiSkin)" d="M92 4 C92 34 86 60 78 78 C66 84 54 94 54 106 C54 118 64 124 76 122 C84 121 90 118 100 120 C110 118 116 121 124 122 C136 124 146 118 146 106 C146 94 134 84 122 78 C114 60 108 34 108 4 Z"></path>
+                    <ellipse cx="100" cy="52" rx="3" ry="30" fill="#ffffff" opacity="0.22" filter="url(#nadiSoft)"></ellipse>
+                    <ellipse cx="100" cy="95" rx="17" ry="14" fill="url(#nadiTip)"></ellipse>
+                    <path d="M71 86 C60 93 58 108 68 117" fill="none" stroke="#5b4fa0" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round" filter="url(#nadiSoft)"></path>
+                    <path d="M129 86 C140 93 142 108 132 117" fill="none" stroke="#5b4fa0" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round" filter="url(#nadiSoft)"></path>
+                    <g transform="rotate(16 86 114)"><ellipse class="nadi-nostril nadi-L" cx="86" cy="114" rx="8" ry="4.3" fill="url(#nadiHole)"></ellipse></g>
+                    <g transform="rotate(-16 114 114)"><ellipse class="nadi-nostril nadi-R" cx="114" cy="114" rx="8" ry="4.3" fill="url(#nadiHole)"></ellipse></g>
+                </g>
+                <g class="nadi-air nadi-L"><path d="M86 120 C80 130 92 139 86 151" pathLength="60"></path><path d="M79 121 C72 132 82 141 76 153" pathLength="60"></path><path d="M93 121 C99 131 89 140 96 152" pathLength="60"></path></g>
+                <g class="nadi-air nadi-R"><path d="M114 120 C120 130 108 139 114 151" pathLength="60"></path><path d="M121 121 C128 132 118 141 124 153" pathLength="60"></path><path d="M107 121 C101 131 111 140 104 152" pathLength="60"></path></g>
+                <g class="nadi-finger nadi-L">
+                    <g transform="rotate(14 58 108)">
+                        <rect x="-16" y="95" width="75" height="26" rx="13" fill="url(#nadiThumb)"></rect>
+                        <rect x="39" y="99" width="17" height="18" rx="7" fill="#ffffff" opacity="0.6"></rect>
+                        <path d="M14 101 C11 106 11 111 14 115" fill="none" stroke="#6d62b5" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"></path>
+                    </g>
+                </g>
+                <g class="nadi-finger nadi-R">
+                    <g transform="rotate(-14 142 108)">
+                        <rect x="141" y="95" width="75" height="26" rx="13" fill="url(#nadiThumb)"></rect>
+                        <rect x="144" y="99" width="17" height="18" rx="7" fill="#ffffff" opacity="0.6"></rect>
+                        <path d="M186 101 C189 106 189 111 186 115" fill="none" stroke="#6d62b5" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"></path>
+                    </g>
+                </g>
+                <text class="nadi-label" x="34" y="150" data-i18n="breathNadiLeft">چپ</text>
+                <text class="nadi-label" x="166" y="150" data-i18n="breathNadiRight">راست</text>
+            </svg>
+        </div>
         <div class="breath-phase" id="breathPhase" role="status" aria-live="polite"></div>
         <div class="breath-count" id="breathCount" aria-hidden="true"></div>
         <button type="button" class="session-end-btn breath-stop-btn" id="breathStopBtn" data-i18n="sessionEnd">پایان</button>
@@ -266,6 +325,7 @@
                 <button type="button" class="session-chip" data-pattern="calm" data-i18n="breathCalm">۴-۶ آرام</button>
                 <button type="button" class="session-chip" data-pattern="exhale" data-i18n="breathExhale">بازدم بلند</button>
                 <button type="button" class="session-chip" data-pattern="sigh" data-i18n="breathSigh">آه فیزیولوژیک</button>
+                <button type="button" class="session-chip" data-pattern="nadi" data-i18n="breathNadi">نادی شودانا</button>
                 <button type="button" class="session-chip" data-pattern="custom" data-i18n="breathCustom">دلخواه</button>
             </div>
 
@@ -332,7 +392,117 @@
         </div>
     </div>
 
+    <!-- Overlay و پنل تمرین‌های تمرکز -->
+    <div class="interval-overlay" id="focusOverlay">
+        <div class="interval-panel" id="focusPanel" role="dialog" aria-modal="true" aria-labelledby="focusPanelTitle">
+            <button class="close-panel" id="closeFocusPanel" aria-label="بستن" data-i18n-aria-label="ariaClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <h3 class="panel-title" id="focusPanelTitle">تمرین‌های تمرکز</h3>
+
+            <!-- فهرست تمرین‌ها: هر تمرین آیکون خودش را دارد و با لمس آن تنظیماتش باز می‌شود (برای تمرین‌های بعدی کارت جدید اضافه کنید) -->
+            <div class="focus-cards" id="focusHub">
+                <button type="button" class="focus-card" data-ex="rings">
+                    <svg class="focus-card-icon" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="24" cy="24" r="21" opacity=".45"></circle>
+                        <circle cx="24" cy="24" r="14" opacity=".7"></circle>
+                        <circle cx="24" cy="24" r="7"></circle>
+                        <circle cx="24" cy="3" r="2.6" fill="currentColor" stroke="none"></circle>
+                        <circle cx="38" cy="24" r="2.4" fill="currentColor" stroke="none"></circle>
+                        <circle cx="24" cy="31" r="2.2" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                    <span class="focus-card-title" data-i18n="focusExRings">حلقه‌های چرخان</span>
+                    <span class="focus-card-desc" data-i18n="focusCardRings">عددها روی حلقه‌های در حال چرخش</span>
+                </button>
+                <button type="button" class="focus-card" data-ex="grid">
+                    <svg class="focus-card-icon" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="5" y="5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="18.5" y="5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="32" y="5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="5" y="18.5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="18.5" y="18.5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="32" y="18.5" width="11" height="11" rx="2.5"></rect>
+                        <rect x="5" y="32" width="11" height="11" rx="2.5"></rect>
+                        <rect x="18.5" y="32" width="11" height="11" rx="2.5"></rect>
+                        <rect x="32" y="32" width="11" height="11" rx="2.5"></rect>
+                    </svg>
+                    <span class="focus-card-title" data-i18n="focusExGrid">جدول شولته</span>
+                    <span class="focus-card-desc" data-i18n="focusCardGrid">عددها روی یک جدول ثابت</span>
+                </button>
+            </div>
+
+            <!-- تنظیمات تمرین انتخاب‌شده -->
+            <div class="focus-settings" id="focusSettings" hidden>
+            <button type="button" class="focus-back" id="focusBackBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span data-i18n="focusBack">همه‌ی تمرین‌ها</span>
+            </button>
+            <p class="session-hint focus-desc" id="focusDesc"></p>
+
+            <div class="session-label" id="focusCountLabel" data-i18n="focusCountLabel">تعداد عددها</div>
+            <div class="focus-count-row" dir="ltr">
+                <span class="focus-count-edge">20</span>
+                <input type="range" class="volume-slider" id="focusCount" min="20" max="100" step="1" value="40" aria-labelledby="focusCountLabel">
+                <span class="focus-count-edge">100</span>
+            </div>
+            <output class="focus-count-val" id="focusCountVal" for="focusCount">40</output>
+
+            <div id="focusSpeedRow">
+                <div class="session-label" id="focusSpeedLabel" data-i18n="focusSpeedLabel">سرعت چرخش</div>
+                <div class="session-chips" id="focusSpeeds" role="group" aria-labelledby="focusSpeedLabel">
+                    <button type="button" class="session-chip" data-speed="still" data-i18n="focusSpeedStill">ثابت</button>
+                    <button type="button" class="session-chip" data-speed="slow" data-i18n="focusSpeedSlow">آرام</button>
+                    <button type="button" class="session-chip" data-speed="medium" data-i18n="focusSpeedMedium">متوسط</button>
+                    <button type="button" class="session-chip" data-speed="fast" data-i18n="focusSpeedFast">تند</button>
+                </div>
+            </div>
+
+            <div class="session-chips focus-timer-row">
+                <button type="button" class="session-chip" id="focusTimerChip" aria-pressed="false" data-i18n="focusShowTimer">نمایش زمان</button>
+            </div>
+
+            <p class="session-hint" id="focusBest" hidden></p>
+            <p class="session-hint session-active-note" id="focusBlockedNote" hidden data-i18n="focusBlockedNote">یک مدیتیشن یا تمرین تنفس در جریان است. پس از پایان آن می‌توانید تمرین تمرکز را شروع کنید.</p>
+
+            <div class="session-start-row">
+                <button type="button" class="session-start-btn" id="focusStartBtn" data-i18n="focusStart">شروع تمرین</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه‌ی تمرین تمرکز -->
+    <div class="focus-stage" id="focusStage" role="dialog" aria-modal="true" aria-label="تمرین تمرکز" data-i18n-aria-label="ariaFocusStage" hidden>
+        <div class="focus-top">
+            <div class="focus-next"><span data-i18n="focusNext">عدد بعدی</span> <b id="focusNextNum">1</b></div>
+            <div class="focus-time" id="focusTime" role="timer" aria-live="off" hidden></div>
+            <button type="button" class="session-end-btn" id="focusStopBtn" data-i18n="sessionEnd">پایان</button>
+        </div>
+        <div class="focus-board" id="focusBoard"></div>
+        <div class="focus-result" id="focusResult" role="status" hidden>
+            <p class="focus-result-title" id="focusResultTitle"></p>
+            <p class="focus-result-best" id="focusResultBest"></p>
+            <div class="focus-result-btns">
+                <button type="button" class="session-start-btn" id="focusAgainBtn" data-i18n="focusAgain">دوباره</button>
+                <button type="button" class="session-end-btn" id="focusCloseBtn" data-i18n="focusClose">بستن</button>
+            </div>
+        </div>
+    </div>
+
     <div class="controls" id="controlsMenu">
+        <!-- دکمه آیکون تمرین‌های تمرکز (هدف) -->
+        <button class="breath-icon focus-icon" id="focusIcon" aria-label="Focus exercises" data-i18n-aria-label="ariaFocus">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <circle cx="12" cy="12" r="5.5"></circle>
+                <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+            </svg>
+        </button>
+
         <!-- دکمه آیکون تمرین تنفس (باد) -->
         <button class="breath-icon" id="breathIcon" aria-label="Breathing exercise" data-i18n-aria-label="ariaBreath">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -467,6 +637,10 @@
                         <span class="bg-mode-preview preview-candle" aria-hidden="true"></span>
                         <span class="bg-mode-name" data-i18n="bgModeCandle">چراغ روغنی</span>
                     </button>
+                    <button type="button" class="bg-mode-tile" data-mode="yinyang" aria-pressed="false">
+                        <span class="bg-mode-preview preview-yinyang" aria-hidden="true"></span>
+                        <span class="bg-mode-name" data-i18n="bgModeYinyang">یین و یانگ</span>
+                    </button>
                 </div>
                 <select id="bgMode" hidden>
                     <option value="single" data-i18n="bgModeSingle">تصویر ثابت</option>
@@ -477,6 +651,7 @@
                     <option value="ocean" data-i18n="bgModeOcean">اقیانوس</option>
                     <option value="merger" data-i18n="bgModeMerger">برخورد کهکشان‌ها</option>
                     <option value="candle" data-i18n="bgModeCandle">چراغ روغنی</option>
+                    <option value="yinyang" data-i18n="bgModeYinyang">یین و یانگ</option>
                 </select>
             </div>
             
@@ -593,7 +768,7 @@
                         
                         <h3 data-i18n="aboutFeatures">ویژگی‌ها</h3>
                         <ul class="features-list">
-                            <li data-i18n="aboutFeatureBreath" data-i18n-html><strong>تمرین تنفس:</strong> هشت روش از جمله باکس، ۴-۷-۸ و آه فیزیولوژیک، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما</li>
+                            <li data-i18n="aboutFeatureBreath" data-i18n-html><strong>تمرین تنفس:</strong> نُه روش از جمله باکس، ۴-۷-۸، آه فیزیولوژیک و نادی شودانا، با راهنمای دم و بازدم، تعداد دور دلخواه و آمار تمرین شما</li>
                             <li data-i18n="aboutFeatureMeditation" data-i18n-html><strong>مدیتیشن زمان‌دار:</strong> از ۱۰ دقیقه تا چند ساعت، با زنگ آغاز و پایان و صدای پس‌زمینه‌ی دلخواه</li>
                             <li data-i18n="aboutFeature1" data-i18n-html><strong>تصاویر زیبا:</strong> مجموعه‌ای از تصاویر آرامش‌بخش، ثابت یا با چرخش خودکار</li>
                             <li data-i18n="aboutFeatureKaleido" data-i18n-html><strong>زیبابین:</strong> یک زیبابین (کالیدوسکوپ) آرام و متحرک به‌جای تصویر، به‌عنوان پس‌زمینه</li>
@@ -859,7 +1034,7 @@
     </audio>
 
     <script defer src="assets/js/analytics.js?v=10"></script>
-    <script defer src="assets/js/script.js?v=50"></script>
+    <script defer src="assets/js/script.js?v=79"></script>
     <script defer src="assets/js/bale.js?v=10"></script>
 </body>
 </html>

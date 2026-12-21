@@ -162,6 +162,10 @@ html.i18n-pending:not(.js-ready) .start-content {
     background: #060302;
 }
 
+.yinyang-canvas {
+    background: #020204;
+}
+
 .kaleidoscope-canvas[hidden] {
     display: none;
 }
@@ -698,11 +702,13 @@ label {
 }
 .preview-candle { background-image: url('../images/candle-thumb.webp'); }
 .preview-merger { background-image: url('../images/merger-thumb.webp'); }
+.preview-yinyang { background-image: url('../images/yinyang-thumb.webp'); }
 /* the settings panel is hidden at startup: don't download its preview images until it is opened */
 .settings-overlay:not(.thumbs-ready) .preview-single,
 .settings-overlay:not(.thumbs-ready) .preview-rotation,
 .settings-overlay:not(.thumbs-ready) .preview-candle,
-.settings-overlay:not(.thumbs-ready) .preview-merger {
+.settings-overlay:not(.thumbs-ready) .preview-merger,
+.settings-overlay:not(.thumbs-ready) .preview-yinyang {
     background-image: none;
 }
 .preview-ocean {
@@ -2480,6 +2486,137 @@ body:has(#breathStage:not([hidden])) .donate-fab {
     .breath-count { font-size: 34px; }
 }
 
+/* راهنمای تصویری نادی شودانا */
+.breath-stage.nadi { gap: 12px; }
+
+.breath-stage.nadi .breath-visual {
+    width: min(46vmin, 260px);
+    height: min(46vmin, 260px);
+}
+
+.nadi-guide {
+    width: min(56vmin, 250px);
+    direction: ltr; /* چپ واقعی همیشه سمت چپ صفحه */
+}
+
+.nadi-guide svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.nadi-nostril {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.nadi-finger {
+    opacity: 0;
+    filter: drop-shadow(0 2px 6px rgba(40, 30, 90, 0.45));
+    transition: transform 0.6s cubic-bezier(.3, .7, .3, 1), opacity 0.45s ease;
+}
+
+.nadi-finger.nadi-L { transform: translateX(-24px); }
+.nadi-finger.nadi-R { transform: translateX(24px); }
+
+.nadi-air path {
+    fill: none;
+    stroke: #eef0ff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 20 40;
+    stroke-dashoffset: 20;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(200, 210, 255, 0.9));
+}
+
+.nadi-label {
+    fill: rgba(255, 255, 255, 0.75);
+    font-family: inherit;
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+/* طرفِ بسته: انگشت روی پره‌ی بینی و سوراخ جمع می‌شود */
+.nadi-guide[data-open="L"] .nadi-finger.nadi-R,
+.nadi-guide[data-open="R"] .nadi-finger.nadi-L {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nadi-guide[data-open="L"] .nadi-nostril.nadi-R,
+.nadi-guide[data-open="R"] .nadi-nostril.nadi-L {
+    transform: scaleY(0.2);
+    opacity: 0.4;
+}
+
+/* طرفِ باز: رشته‌های هوا به داخل (دم) یا بیرون (بازدم) */
+.nadi-guide[data-open="L"][data-flow="in"] .nadi-air.nadi-L path,
+.nadi-guide[data-open="R"][data-flow="in"] .nadi-air.nadi-R path {
+    animation: nadiAirIn 1.6s ease-in-out infinite;
+}
+
+.nadi-guide[data-open="L"][data-flow="out"] .nadi-air.nadi-L path,
+.nadi-guide[data-open="R"][data-flow="out"] .nadi-air.nadi-R path {
+    animation: nadiAirOut 1.6s ease-in-out infinite;
+}
+
+.nadi-air path:nth-child(2) { animation-delay: 0.5s !important; }
+.nadi-air path:nth-child(3) { animation-delay: 1s !important; }
+
+/* جهت مسیرها از سوراخ بینی به پایین است */
+@keyframes nadiAirIn {
+    0%   { stroke-dashoffset: -40; opacity: 0; }
+    25%  { opacity: 0.95; }
+    80%  { opacity: 0.6; }
+    100% { stroke-dashoffset: 20; opacity: 0; }
+}
+
+@keyframes nadiAirOut {
+    0%   { stroke-dashoffset: 20; opacity: 0; }
+    25%  { opacity: 0.95; }
+    80%  { opacity: 0.6; }
+    100% { stroke-dashoffset: -40; opacity: 0; }
+}
+
+.breath-stage.nadi .breath-visual,
+.nadi-guide { flex-shrink: 0; }
+
+/* صفحه‌ی کوتاه و افقی: دایره و بینی کنار هم */
+@media (orientation: landscape) and (max-height: 620px) {
+    .breath-stage.nadi {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-areas:
+            "round round"
+            "visual guide"
+            "phase phase"
+            "count count"
+            "stop stop";
+        justify-content: center;
+        align-content: center;
+        justify-items: center;
+        align-items: center;
+        column-gap: 40px;
+        row-gap: 6px;
+    }
+    .breath-stage.nadi .breath-round { grid-area: round; }
+    .breath-stage.nadi .breath-visual { grid-area: visual; width: min(44vh, 240px); height: min(44vh, 240px); }
+    .breath-stage.nadi .nadi-guide { grid-area: guide; width: min(56vh, 240px); }
+    .breath-stage.nadi .breath-phase { grid-area: phase; font-size: 24px; }
+    .breath-stage.nadi .breath-count { grid-area: count; font-size: 30px; }
+    .breath-stage.nadi .breath-stop-btn { grid-area: stop; margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nadi-finger, .nadi-nostril { transition: none; }
+    .nadi-guide .nadi-air path { animation: none !important; stroke-dasharray: none; }
+    .nadi-guide[data-open="L"]:not([data-flow=""]) .nadi-air.nadi-L path,
+    .nadi-guide[data-open="R"]:not([data-flow=""]) .nadi-air.nadi-R path { opacity: 0.7; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .breath-step-btn { transition: none; }
     .breath-stage { animation: none; }
@@ -2997,4 +3134,323 @@ body:has(#breathStage:not([hidden])) .donate-fab {
 .about-content .credits {
     font-size: 0.85em;
     opacity: 0.8;
+}
+
+/* ============================================
+   تمرین‌های تمرکز (پنل انتخاب + صفحه‌ی تمرین)
+   ============================================ */
+.focus-desc {
+    margin-top: 14px;
+    min-height: 3.4em;
+}
+
+.focus-count-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+}
+
+.focus-count-edge {
+    font-size: 12px;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-count-val {
+    display: block;
+    margin-top: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #667eea;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.focus-timer-row {
+    margin-top: 18px;
+}
+
+#focusSpeedRow[hidden],
+.focus-stage[hidden],
+.focus-top[hidden],
+.focus-board[hidden],
+.focus-board.focus-grid[hidden],
+.focus-result[hidden],
+.focus-time[hidden] {
+    display: none;
+}
+
+.focus-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px;
+    color: white;
+    background: rgba(8, 10, 30, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: breathFade 0.4s ease;
+}
+
+.focus-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    min-height: 42px;
+}
+
+.focus-next {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.focus-next b {
+    display: inline-block;
+    min-width: 2ch;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #ffd166;
+}
+
+.focus-time {
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+}
+
+.focus-board {
+    --S: min(94vw, 70vh, 640px);
+    position: relative;
+    width: var(--S);
+    height: var(--S);
+    flex-shrink: 0;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.focus-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--S) * var(--size));
+    height: calc(var(--S) * var(--size));
+    margin: calc(var(--S) * var(--size) * -0.5) 0 0 calc(var(--S) * var(--size) * -0.5);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    /* the ring box covers everything inside it: without this, outer rings swallow taps meant for inner numbers */
+    pointer-events: none;
+}
+
+.focus-ring.spin {
+    animation: focusSpin var(--dur) linear infinite var(--dir);
+}
+
+.focus-slot {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--a));
+    pointer-events: none;
+}
+
+.focus-num {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(var(--S) * var(--d));
+    height: calc(var(--S) * var(--d));
+    margin: calc(var(--S) * var(--d) * -0.5) 0 0 calc(var(--S) * var(--d) * -0.5);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: calc(var(--S) * var(--fs));
+    font-weight: 600;
+    line-height: 1;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: rotate(calc(var(--a) * -1));
+    transition: background 0.2s, opacity 0.3s;
+}
+
+.focus-ring.spin .focus-num {
+    animation: focusUnspin var(--dur) linear infinite var(--dir);
+}
+
+@keyframes focusSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes focusUnspin {
+    from { transform: rotate(calc(var(--a) * -1)); }
+    to { transform: rotate(calc(var(--a) * -1 - 360deg)); }
+}
+
+.focus-num.done {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.focus-num.wrong {
+    background: rgba(255, 99, 99, 0.55);
+}
+
+.focus-num:focus-visible {
+    outline: 2px solid #fff;
+}
+
+.focus-board.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    grid-auto-rows: calc(var(--S) / var(--cols));
+    gap: 0;
+    align-content: center;
+}
+
+.focus-grid .focus-num {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 2px;
+    border-radius: 12px;
+    font-size: calc(var(--S) * var(--fs));
+    transform: none;
+}
+
+.focus-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.focus-result-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.focus-result-best {
+    margin: 0;
+    min-height: 1.4em;
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+.focus-result-btns {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .focus-ring.spin,
+    .focus-ring.spin .focus-num {
+        animation: none;
+    }
+}
+
+/* فهرست تمرین‌های تمرکز: کارت هر تمرین، با تنظیمات جدا */
+.focus-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.focus-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 12px;
+    font-family: inherit;
+    text-align: center;
+    color: #555;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.focus-card:hover {
+    border-color: #667eea;
+    background: rgba(102, 126, 234, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.18);
+}
+
+.focus-card:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.focus-card-icon {
+    color: #667eea;
+}
+
+.focus-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.focus-card-desc {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #777;
+}
+
+.focus-settings[hidden],
+.focus-cards[hidden] {
+    display: none;
+}
+
+.focus-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    margin: 0 -10px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #667eea;
+    background: none;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.focus-back:hover {
+    background: rgba(102, 126, 234, 0.08);
+}
+
+.focus-back:focus-visible {
+    outline: 2px solid #667eea;
+}
+
+/* the chevron points to the "back" side: left in LTR, right in RTL */
+:root[dir="rtl"] .focus-back svg {
+    transform: scaleX(-1);
 }
