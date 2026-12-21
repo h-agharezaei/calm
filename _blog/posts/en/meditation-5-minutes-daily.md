@@ -94,6 +94,7 @@ No. A simple timer is enough. You can also open Calm right in your browser; it's
 ## Further reading
 
 - [How to meditate for beginners](/en/blog/meditation-for-beginners/): the main guide, with the types of meditation and more detail on your first practice.
+- [Meditation for busy people](/en/blog/meditation-for-busy-people/): where to fit five minutes into a packed day.
 - [Box breathing, step by step](/en/blog/box-breathing/): a short exercise for days when you feel too restless to sit.
 - [10-minute ocean sounds meditation](/en/blog/meditation-10-sea-ocean/): a next step once five minutes feels easy.
 - [Where do you feel emotions in your body?](/en/blog/emotions-in-the-body/): a 10-minute body scan, if the breath isn't the right anchor for you.
