@@ -3577,3 +3577,148 @@ body:has(#breathStage:not([hidden])) .donate-fab {
         animation: none;
     }
 }
+
+/* ============================================
+   تمرین «پازل»: قاب تصویر و تکه‌ها روی صفحه‌ی تمرین تمرکز
+   ============================================ */
+#focusJigsawRow[hidden],
+#focusJigsawChips .session-chip[hidden],
+.focus-hint-btn[hidden],
+.focus-board.focus-jigsaw[hidden] {
+    display: none;
+}
+
+#focusJigsawChips .session-chip {
+    font-variant-numeric: tabular-nums;
+}
+
+.jig-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.jig-thumb {
+    width: 56px;
+    height: 38px;
+    padding: 0;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: border-color 0.25s, opacity 0.25s, box-shadow 0.25s;
+}
+
+.jig-thumb:hover {
+    opacity: 1;
+}
+
+.jig-thumb.active {
+    opacity: 1;
+    border-color: #667eea;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.jig-thumb:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.focus-hint-btn.active {
+    background: rgba(102, 126, 234, 0.6);
+}
+
+/* the board becomes the play area: frame + scattered pieces, fills the stage */
+.focus-board.focus-jigsaw {
+    align-self: stretch;
+    width: auto;
+    height: auto;
+    flex: 1 1 0;
+    min-height: 0;
+    touch-action: none;
+}
+
+.jig-frame {
+    position: absolute;
+    border: 1px dashed rgba(200, 210, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.jig-ghost,
+.jig-full {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.jig-ghost {
+    transition: opacity 0.6s;
+}
+
+.jig-frame.hint .jig-ghost {
+    opacity: 0.18;
+}
+
+.jig-full {
+    transition: opacity 1.6s ease;
+}
+
+.jig-frame.complete {
+    border-color: transparent;
+    box-shadow: 0 0 40px rgba(150, 160, 255, 0.35);
+    transition: box-shadow 1.6s;
+}
+
+.jig-frame.complete .jig-full {
+    opacity: 1;
+}
+
+.jig-piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+    cursor: grab;
+    touch-action: none;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    transition: filter 0.3s;
+    will-change: transform;
+}
+
+.jig-piece.dragging {
+    cursor: grabbing;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55));
+}
+
+.jig-piece.snapped {
+    cursor: default;
+    filter: none;
+    transition: transform 0.18s ease-out, filter 0.3s;
+}
+
+.jig-piece.snapped.flash {
+    animation: jigSnapGlow 0.7s ease-out;
+}
+
+@keyframes jigSnapGlow {
+    0% { filter: drop-shadow(0 0 0 rgba(200, 210, 255, 0)); }
+    35% { filter: drop-shadow(0 0 12px rgba(200, 210, 255, 0.9)); }
+    100% { filter: drop-shadow(0 0 0 rgba(200, 210, 255, 0)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jig-piece.snapped {
+        transition: none;
+    }
+    .jig-piece.snapped.flash {
+        animation: none;
+    }
+}

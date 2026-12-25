@@ -67,7 +67,7 @@
     </script>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=47">
+    <link rel="stylesheet" href="assets/css/style.css?v=48">
     
  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54a5c1f34bde403fb376d604168b982e"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -443,6 +443,13 @@
                     <span class="focus-card-title" data-i18n="focusExPairs">جفت‌ها</span>
                     <span class="focus-card-desc" data-i18n="focusCardPairs">جای تصویرها را به خاطر بسپارید</span>
                 </button>
+                <button type="button" class="focus-card" data-ex="jigsaw">
+                    <svg class="focus-card-icon" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 12h9a4.5 4.5 0 1 1 8 0h9v9a4.5 4.5 0 1 0 0 8v9h-9a4.5 4.5 0 1 1-8 0H8v-9a4.5 4.5 0 1 0 0-8z"></path>
+                    </svg>
+                    <span class="focus-card-title" data-i18n="focusExJigsaw">پازل</span>
+                    <span class="focus-card-desc" data-i18n="focusCardJigsaw">تکه‌های یک تصویر آرام را کنار هم بچینید</span>
+                </button>
             </div>
 
             <!-- تنظیمات تمرین انتخاب‌شده -->
@@ -482,6 +489,19 @@
                 </div>
             </div>
 
+            <div id="focusJigsawRow" hidden>
+                <div class="session-label" id="focusJigsawImageLabel" data-i18n="focusJigsawImage">تصویر</div>
+                <div class="jig-thumbs" id="focusJigsawImages" role="group" aria-labelledby="focusJigsawImageLabel"></div>
+                <div class="session-label" id="focusJigsawPiecesLabel" data-i18n="focusJigsawPieces">تعداد تکه‌ها</div>
+                <div class="session-chips" id="focusJigsawChips" role="group" aria-labelledby="focusJigsawPiecesLabel">
+                    <button type="button" class="session-chip" data-pieces="6">۶</button>
+                    <button type="button" class="session-chip" data-pieces="12">۱۲</button>
+                    <button type="button" class="session-chip" data-pieces="24">۲۴</button>
+                    <button type="button" class="session-chip" data-pieces="48">۴۸</button>
+                    <button type="button" class="session-chip" data-pieces="96">۹۶</button>
+                </div>
+            </div>
+
             <div class="session-chips focus-timer-row" id="focusTimerRow">
                 <button type="button" class="session-chip" id="focusTimerChip" aria-pressed="false" data-i18n="focusShowTimer">نمایش زمان</button>
             </div>
@@ -501,6 +521,7 @@
         <div class="focus-top">
             <div class="focus-next" id="focusNextBox"><span data-i18n="focusNext">عدد بعدی</span> <b id="focusNextNum">1</b></div>
             <div class="focus-time" id="focusTime" role="timer" aria-live="off" hidden></div>
+            <button type="button" class="session-end-btn focus-hint-btn" id="focusHintBtn" aria-pressed="false" data-i18n="focusJigsawHint" hidden>راهنما</button>
             <button type="button" class="session-end-btn" id="focusStopBtn" data-i18n="sessionEnd">پایان</button>
         </div>
         <div class="focus-board" id="focusBoard"></div>
@@ -1055,7 +1076,7 @@
     </audio>
 
     <script defer src="assets/js/analytics.js?v=10"></script>
-    <script defer src="assets/js/script.js?v=80"></script>
+    <script defer src="assets/js/script.js?v=81"></script>
     <script defer src="assets/js/bale.js?v=10"></script>
 </body>
 </html>
