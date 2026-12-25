@@ -3454,3 +3454,126 @@ body:has(#breathStage:not([hidden])) .donate-fab {
 :root[dir="rtl"] .focus-back svg {
     transform: scaleX(-1);
 }
+
+/* ============================================
+   تمرین «جفت‌ها»: کارت‌های برعکس روی صفحه‌ی تمرین تمرکز
+   ============================================ */
+#focusCountRow[hidden],
+#focusPairsRow[hidden],
+#focusTimerRow[hidden],
+.focus-next[hidden],
+.focus-board.focus-pairs[hidden] {
+    display: none;
+}
+
+#focusPairsRow .session-chip {
+    font-variant-numeric: tabular-nums;
+}
+
+/* width follows the row count so 16 cards still fit the screen height */
+.focus-board.focus-pairs {
+    --gap: 12px;
+    width: min(94vw, 560px, calc((78vh - 60px) * var(--cols) * 0.75 / var(--rows)));
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: var(--gap);
+    perspective: 900px;
+}
+
+.pair-card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pair-card.flipped {
+    transform: rotateY(180deg);
+}
+
+.pair-card:focus-visible {
+    outline: none;
+}
+
+.pair-card:focus-visible .pair-face {
+    box-shadow: 0 0 0 2px rgba(200, 210, 255, 0.8);
+}
+
+.pair-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.pair-back {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(160, 175, 255, 0.18), transparent 55%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pair-back::after {
+    content: '';
+    width: 22%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 210, 255, 0.55), rgba(200, 210, 255, 0) 70%);
+    animation: pairBreathe 6s ease-in-out infinite;
+}
+
+.pair-front {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, rgba(40, 50, 95, 0.95), rgba(20, 25, 55, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pair-front svg {
+    width: 62%;
+    height: 62%;
+    overflow: visible;
+}
+
+.pair-card.matched {
+    cursor: default;
+}
+
+.pair-card.matched .pair-front {
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.pair-card.matched .pair-front svg {
+    filter: drop-shadow(0 0 10px var(--glow));
+    animation: pairGlow 1.4s ease-out;
+}
+
+@keyframes pairBreathe {
+    0%, 100% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes pairGlow {
+    0% { filter: drop-shadow(0 0 4px var(--glow)); transform: scale(1); }
+    40% { filter: drop-shadow(0 0 22px var(--glow)); transform: scale(1.08); }
+    100% { filter: drop-shadow(0 0 10px var(--glow)); transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pair-card {
+        transition-duration: 0.01s;
+    }
+    .pair-back::after,
+    .pair-card.matched .pair-front svg {
+        animation: none;
+    }
+}

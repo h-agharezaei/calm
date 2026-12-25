@@ -67,7 +67,7 @@
     </script>
     
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=46">
+    <link rel="stylesheet" href="assets/css/style.css?v=47">
     
  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "54a5c1f34bde403fb376d604168b982e"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -433,6 +433,16 @@
                     <span class="focus-card-title" data-i18n="focusExGrid">جدول شولته</span>
                     <span class="focus-card-desc" data-i18n="focusCardGrid">عددها روی یک جدول ثابت</span>
                 </button>
+                <button type="button" class="focus-card" data-ex="pairs">
+                    <svg class="focus-card-icon" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="4" y="9" width="17" height="24" rx="3.5" transform="rotate(-8 12.5 21)"></rect>
+                        <rect x="27" y="15" width="17" height="24" rx="3.5" transform="rotate(8 35.5 27)"></rect>
+                        <path d="M12.5 17.5a4 4 0 1 0 2.6 6.9 3.3 3.3 0 0 1-2.6-6.9z" fill="currentColor" stroke="none" transform="rotate(-8 12.5 21)"></path>
+                        <path d="M35.5 23.5a4 4 0 1 0 2.6 6.9 3.3 3.3 0 0 1-2.6-6.9z" fill="currentColor" stroke="none" transform="rotate(8 35.5 27)"></path>
+                    </svg>
+                    <span class="focus-card-title" data-i18n="focusExPairs">جفت‌ها</span>
+                    <span class="focus-card-desc" data-i18n="focusCardPairs">جای تصویرها را به خاطر بسپارید</span>
+                </button>
             </div>
 
             <!-- تنظیمات تمرین انتخاب‌شده -->
@@ -443,6 +453,7 @@
             </button>
             <p class="session-hint focus-desc" id="focusDesc"></p>
 
+            <div id="focusCountRow">
             <div class="session-label" id="focusCountLabel" data-i18n="focusCountLabel">تعداد عددها</div>
             <div class="focus-count-row" dir="ltr">
                 <span class="focus-count-edge">20</span>
@@ -450,6 +461,16 @@
                 <span class="focus-count-edge">100</span>
             </div>
             <output class="focus-count-val" id="focusCountVal" for="focusCount">40</output>
+            </div>
+
+            <div id="focusPairsRow" hidden>
+                <div class="session-label" id="focusPairsLabel" data-i18n="focusPairsLabel">تعداد کارت‌ها</div>
+                <div class="session-chips" id="focusPairsChips" role="group" aria-labelledby="focusPairsLabel">
+                    <button type="button" class="session-chip" data-cards="8">۸</button>
+                    <button type="button" class="session-chip" data-cards="12">۱۲</button>
+                    <button type="button" class="session-chip" data-cards="16">۱۶</button>
+                </div>
+            </div>
 
             <div id="focusSpeedRow">
                 <div class="session-label" id="focusSpeedLabel" data-i18n="focusSpeedLabel">سرعت چرخش</div>
@@ -461,7 +482,7 @@
                 </div>
             </div>
 
-            <div class="session-chips focus-timer-row">
+            <div class="session-chips focus-timer-row" id="focusTimerRow">
                 <button type="button" class="session-chip" id="focusTimerChip" aria-pressed="false" data-i18n="focusShowTimer">نمایش زمان</button>
             </div>
 
@@ -478,7 +499,7 @@
     <!-- صفحه‌ی تمرین تمرکز -->
     <div class="focus-stage" id="focusStage" role="dialog" aria-modal="true" aria-label="تمرین تمرکز" data-i18n-aria-label="ariaFocusStage" hidden>
         <div class="focus-top">
-            <div class="focus-next"><span data-i18n="focusNext">عدد بعدی</span> <b id="focusNextNum">1</b></div>
+            <div class="focus-next" id="focusNextBox"><span data-i18n="focusNext">عدد بعدی</span> <b id="focusNextNum">1</b></div>
             <div class="focus-time" id="focusTime" role="timer" aria-live="off" hidden></div>
             <button type="button" class="session-end-btn" id="focusStopBtn" data-i18n="sessionEnd">پایان</button>
         </div>
@@ -1034,7 +1055,7 @@
     </audio>
 
     <script defer src="assets/js/analytics.js?v=10"></script>
-    <script defer src="assets/js/script.js?v=79"></script>
+    <script defer src="assets/js/script.js?v=80"></script>
     <script defer src="assets/js/bale.js?v=10"></script>
 </body>
 </html>
