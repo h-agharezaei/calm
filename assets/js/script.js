@@ -590,6 +590,16 @@ Object.assign(translations.en, {
     focusPairsDone: 'All pairs found.',
     focusPairsMoves: '{0} moves',
     ariaPairCard: 'Card {0}',
+    focusExJigsaw: 'Jigsaw',
+    focusCardJigsaw: 'Put the pieces of a calm picture together',
+    focusDescJigsaw: 'Drag each piece to its place in the frame. A piece locks in when it is close to the right spot. Use Hint to see a faint picture.',
+    focusJigsawImage: 'Picture',
+    focusJigsawPieces: 'How many pieces',
+    focusJigsawHint: 'Hint',
+    focusJigsawDone: 'The puzzle is complete.',
+    ariaJigsawImage: 'Picture {0}',
+    wnJigsawTitle: 'New exercise: Jigsaw',
+    wnJigsawBody: 'Put together one of Calm\'s pictures, from 6 to 96 pieces. No timer, no score.',
     wnPairsTitle: 'New exercise: Pairs',
     wnPairsBody: 'A gentle memory game among the focus exercises: turn the cards over and find matching images. No timer, no score.',
     wnFocusTitle: 'Focus exercises',
@@ -630,6 +640,16 @@ Object.assign(translations.fa, {
     focusPairsDone: 'همه‌ی جفت‌ها پیدا شد.',
     focusPairsMoves: '{0} حرکت',
     ariaPairCard: 'کارت {0}',
+    focusExJigsaw: 'پازل',
+    focusCardJigsaw: 'تکه‌های یک تصویر آرام را کنار هم بچینید',
+    focusDescJigsaw: 'هر تکه را به جای خودش در قاب بکشید. وقتی نزدیک جای درست برسد، خودش جا می‌افتد. با «راهنما» تصویر کم‌رنگی در قاب دیده می‌شود.',
+    focusJigsawImage: 'تصویر',
+    focusJigsawPieces: 'تعداد تکه‌ها',
+    focusJigsawHint: 'راهنما',
+    focusJigsawDone: 'پازل کامل شد.',
+    ariaJigsawImage: 'تصویر {0}',
+    wnJigsawTitle: 'تمرین تازه: پازل',
+    wnJigsawBody: 'یکی از تصویرهای Calm را تکه‌تکه کنار هم بچینید، از ۶ تا ۹۶ تکه. بدون زمان و امتیاز.',
     wnPairsTitle: 'تمرین تازه: جفت‌ها',
     wnPairsBody: 'یک بازی آرام حافظه در میان تمرین‌های تمرکز: کارت‌ها را برگردانید و تصویرهای یکسان را پیدا کنید. بدون زمان و امتیاز.',
     wnFocusTitle: 'تمرین‌های تمرکز',
@@ -6601,12 +6621,14 @@ renderBreathPanel();
 // ============================================
 // عددهای ۱ تا N پخش می‌شوند و کاربر باید به ترتیب لمسشان کند.
 // «جفت‌ها» (pairs): کارت‌های برعکس، دو به دو برگردانده می‌شوند تا تصویرهای یکسان پیدا شوند (بدون زمان و امتیاز).
-// لینک: ?focus=rings|grid&count=20..100&speed=still|slow|medium|fast&timer=1  یا  ?focus=pairs&count=8|12|16
+// «پازل» (jigsaw): یکی از تصویرهای اپ تکه‌تکه می‌شود و تکه‌ها با کشیدن سر جایشان می‌نشینند.
+// لینک: ?focus=rings|grid&count=20..100&speed=still|slow|medium|fast&timer=1  یا  ?focus=pairs&count=8|12|16  یا  ?focus=jigsaw&count=6|12|24|48|96
 const FOCUS_MIN = 20;
 const FOCUS_MAX = 100;
 const FOCUS_SPEEDS = { still: 0, slow: 90, medium: 50, fast: 28 }; // ثانیه برای یک دور کامل حلقه‌ی اول
-const FOCUS_EXERCISES = ['rings', 'grid', 'pairs'];
+const FOCUS_EXERCISES = ['rings', 'grid', 'pairs', 'jigsaw'];
 const PAIRS_SIZES = [8, 12, 16];
+const JIG_GRIDS = { 6: [3, 2], 12: [4, 3], 24: [6, 4], 48: [8, 6], 96: [12, 8] }; // [ستون، ردیف]، هم‌نسبت با تصویر ۳:۲
 const FOCUS_KEY = 'calm-focus';
 const FOCUS_BEST_KEY = 'calm-focus-best';
 
@@ -6626,6 +6648,10 @@ const focusPairsRow = document.getElementById('focusPairsRow');
 const focusPairsBtns = document.querySelectorAll('#focusPairsChips .session-chip');
 const focusTimerRow = document.getElementById('focusTimerRow');
 const focusNextBox = document.getElementById('focusNextBox');
+const focusJigsawRow = document.getElementById('focusJigsawRow');
+const focusJigsawImages = document.getElementById('focusJigsawImages');
+const focusJigsawBtns = document.querySelectorAll('#focusJigsawChips .session-chip');
+const focusHintBtn = document.getElementById('focusHintBtn');
 const focusCountInput = document.getElementById('focusCount');
 const focusCountVal = document.getElementById('focusCountVal');
 const focusTimerChip = document.getElementById('focusTimerChip');
@@ -6646,13 +6672,14 @@ const focusAgainBtn = document.getElementById('focusAgainBtn');
 const focusCloseBtn = document.getElementById('focusCloseBtn');
 
 const focusReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let focusSettings = { exercise: 'rings', count: 40, speed: focusReducedMotion ? 'still' : 'slow', showTimer: false, cards: 12 };
+let focusSettings = { exercise: 'rings', count: 40, speed: focusReducedMotion ? 'still' : 'slow', showTimer: false, cards: 12, pieces: 12, picture: 0, hint: false };
 const focusRun = { state: 'idle', next: 1, total: 0, startAt: 0, tickId: null };
 // وضعیت بازی جفت‌ها؛ id برای این است که تایمرهای دورِ قبلی روی دورِ تازه اثر نگذارند
 const pairsRun = { id: 0, first: null, lock: false, moves: 0, matched: 0 };
 const isPairs = () => focusSettings.exercise === 'pairs';
-const FOCUS_TITLE_KEYS = { rings: 'focusExRings', grid: 'focusExGrid', pairs: 'focusExPairs' };
-const FOCUS_DESC_KEYS = { rings: 'focusDescRings', grid: 'focusDescGrid', pairs: 'focusDescPairs' };
+const isJigsaw = () => focusSettings.exercise === 'jigsaw';
+const FOCUS_TITLE_KEYS = { rings: 'focusExRings', grid: 'focusExGrid', pairs: 'focusExPairs', jigsaw: 'focusExJigsaw' };
+const FOCUS_DESC_KEYS = { rings: 'focusDescRings', grid: 'focusDescGrid', pairs: 'focusDescPairs', jigsaw: 'focusDescJigsaw' };
 
 const clampFocusCount = (v) => Math.min(FOCUS_MAX, Math.max(FOCUS_MIN, Math.round(Number(v)) || 40));
 
@@ -6665,6 +6692,9 @@ function loadFocusSettings() {
         if (saved.speed in FOCUS_SPEEDS) focusSettings.speed = saved.speed;
         focusSettings.showTimer = saved.showTimer === true;
         if (PAIRS_SIZES.includes(saved.cards)) focusSettings.cards = saved.cards;
+        if (saved.pieces in JIG_GRIDS) focusSettings.pieces = Number(saved.pieces);
+        if (saved.picture >= 0 && saved.picture < images.length) focusSettings.picture = saved.picture;
+        focusSettings.hint = saved.hint === true;
     } catch (e) { /* ذخیره‌سازی بسته یا داده‌ی خراب */ }
 }
 
@@ -6701,9 +6731,11 @@ function renderFocusPanel() {
         b.setAttribute('aria-pressed', String(on));
     });
     focusSpeedRow.hidden = focusSettings.exercise !== 'rings';
-    focusCountRow.hidden = isPairs();
-    focusTimerRow.hidden = isPairs();
+    focusCountRow.hidden = isPairs() || isJigsaw();
+    focusTimerRow.hidden = isPairs() || isJigsaw();
     focusPairsRow.hidden = !isPairs();
+    focusJigsawRow.hidden = !isJigsaw();
+    if (isJigsaw()) renderJigsawSettings();
     focusPairsBtns.forEach(b => {
         const on = Number(b.dataset.cards) === focusSettings.cards;
         b.textContent = fmtNum(b.dataset.cards);
@@ -6716,7 +6748,7 @@ function renderFocusPanel() {
     focusTimerChip.setAttribute('aria-pressed', String(focusSettings.showTimer));
     focusDescEl.textContent = bt(FOCUS_DESC_KEYS[focusSettings.exercise]);
 
-    const best = isPairs() ? null : readFocusBest(); // جفت‌ها رکورد ندارد
+    const best = isPairs() || isJigsaw() ? null : readFocusBest(); // جفت‌ها و پازل رکورد ندارند
     focusBestEl.hidden = best === null;
     if (best !== null) focusBestEl.textContent = bt('focusBest').replace('{0}', formatBreathTotal(best));
 
@@ -6839,12 +6871,327 @@ function handlePairTap(card) {
     }
 }
 
+// ---------- پازل ----------
+// تکه‌ها بوم‌های جدا هستند با زبانه/فرورفتگی تصادفی. جای هر تکه سه حالت دارد و در هر چیدمان دوباره حساب می‌شود:
+// snapped = سر جایش، tray = هنوز دست نخورده (نسبت به سینی)، free = کاربر جابه‌جایش کرده (نسبت به کل صفحه).
+const jigsaw = (function () {
+    const ASPECT = 1.5;      // تصویرهای اپ ۳:۲ هستند
+    const MIN_CELL = 34;     // خانه‌ی کوچک‌تر از این برای انگشت سخت است
+    const SNAP = 0.28;       // فاصله‌ی جا افتادن، نسبت به ضلع کوتاه خانه
+    // شکل زبانه: [u, v] روی لبه (u در راستای لبه، v عمود بر آن، هر دو نسبت به ضلع کوتاه خانه)
+    const TAB = [[0.37, 0], [0.40, 0, 0.30, 0.22, 0.50, 0.23], [0.70, 0.22, 0.60, 0, 0.63, 0]];
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    let cols = 4, rows = 3, edgesH = [], edgesV = [], pieces = [], geo = null, img = null;
+    let frame = null, zTop = 10, drag = null, solved = false, ro = null, resizeT = 0, runId = 0;
+
+    function geometry(w, h, c, r) {
+        const landscape = w / h > 1.25;
+        const rtl = currentLang === 'fa';
+        let W, bx, by, tray;
+        if (landscape) {
+            const f = c * r >= 48 ? 0.5 : 0.62; // با تکه‌های زیاد، سینی جای بیشتری می‌گیرد
+            W = Math.min(w * (f - 0.02), h * 0.9 * ASPECT);
+            bx = (w * f - W) / 2 + (rtl ? w * (1 - f) : 0); // قاب سمت راست در فارسی، تکه‌ها سمت دیگر
+            by = (h - W / ASPECT) / 2;
+            tray = { x: rtl ? 0 : w * f, y: 0, w: w * (1 - f), h };
+        } else {
+            W = Math.min(w, h * 0.5 * ASPECT);
+            bx = (w - W) / 2;
+            by = 0;
+            tray = { x: 0, y: W / ASPECT + 14, w, h: h - W / ASPECT - 14 };
+        }
+        const H = W / ASPECT, cw = W / c, ch = H / r, m = Math.min(cw, ch) * 0.25;
+        return { w, h, bx, by, W, H, cw, ch, m, tray, landscape, pw: cw + 2 * m, ph: ch + 2 * m };
+    }
+
+    // سطح‌هایی که روی این صفحه جا می‌شوند (اندازه‌ی صفحه‌ی تمرین از اندازه‌ی پنجره تخمین زده می‌شود)
+    function allowedLevels() {
+        const w = window.innerWidth - 32, h = window.innerHeight - 32 - 56;
+        const ok = Object.keys(JIG_GRIDS).map(Number)
+            .filter(n => geometry(w, h, ...JIG_GRIDS[n]).ch >= MIN_CELL);
+        return ok.length ? ok : [6];
+    }
+
+    function edge(ctx, x0, y0, x1, y1, sign, K) {
+        if (!sign) { ctx.lineTo(x1, y1); return; }
+        const L = Math.hypot(x1 - x0, y1 - y0), dx = (x1 - x0) / L, dy = (y1 - y0) / L, nx = dy, ny = -dx;
+        // زبانه وسط لبه، با پهنا و ارتفاعی متناسب با ضلع کوتاه خانه (K)
+        const P = (u, v) => {
+            const a = L / 2 + (u - 0.5) * K, b = v * K * sign;
+            return [x0 + dx * a + nx * b, y0 + dy * a + ny * b];
+        };
+        ctx.lineTo(...P(...TAB[0]));
+        ctx.bezierCurveTo(...P(TAB[1][0], TAB[1][1]), ...P(TAB[1][2], TAB[1][3]), ...P(TAB[1][4], TAB[1][5]));
+        ctx.bezierCurveTo(...P(TAB[2][0], TAB[2][1]), ...P(TAB[2][2], TAB[2][3]), ...P(TAB[2][4], TAB[2][5]));
+        ctx.lineTo(x1, y1);
+    }
+
+    // مسیر ساعتگرد، پس «بیرون» هر لبه = (d.y, -d.x)
+    function piecePath(ctx, p) {
+        const { cw, ch, m } = geo, K = Math.min(cw, ch);
+        const top = p.r === 0 ? 0 : -edgesH[p.r][p.c];
+        const bottom = p.r === rows - 1 ? 0 : edgesH[p.r + 1][p.c];
+        const left = p.c === 0 ? 0 : -edgesV[p.r][p.c];
+        const right = p.c === cols - 1 ? 0 : edgesV[p.r][p.c + 1];
+        ctx.beginPath();
+        ctx.moveTo(m, m);
+        edge(ctx, m, m, m + cw, m, top, K);
+        edge(ctx, m + cw, m, m + cw, m + ch, right, K);
+        edge(ctx, m + cw, m + ch, m, m + ch, bottom, K);
+        edge(ctx, m, m + ch, m, m, left, K);
+        ctx.closePath();
+    }
+
+    function render() {
+        const { W, H, cw, ch, m, pw, ph } = geo;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        // تصویر برش‌خورده (cover) به اندازه‌ی قاب
+        const bc = document.createElement('canvas');
+        bc.width = Math.round(W * dpr);
+        bc.height = Math.round(H * dpr);
+        const ir = img.width / img.height;
+        let sw = img.width, sh = img.height, sx = 0, sy = 0;
+        if (ir > ASPECT) { sw = img.height * ASPECT; sx = (img.width - sw) / 2; } else { sh = img.width / ASPECT; sy = (img.height - sh) / 2; }
+        bc.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, bc.width, bc.height);
+        const url = `url(${bc.toDataURL('image/jpeg', 0.9)})`;
+        frame.querySelector('.jig-ghost').style.backgroundImage = url;
+        frame.querySelector('.jig-full').style.backgroundImage = url;
+        pieces.forEach(p => {
+            const cv = p.el;
+            cv.width = Math.round(pw * dpr);
+            cv.height = Math.round(ph * dpr);
+            cv.style.width = pw + 'px';
+            cv.style.height = ph + 'px';
+            const ctx = cv.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            piecePath(ctx, p);
+            ctx.save();
+            ctx.clip();
+            ctx.drawImage(bc, m - p.c * cw, m - p.r * ch, W, H);
+            ctx.restore();
+            ctx.lineWidth = 1.2; // لبه‌ی نرم و روشن تا مرز تکه‌ها دیده شود
+            ctx.strokeStyle = 'rgba(255,255,255,.32)';
+            ctx.stroke();
+            p.dpr = dpr;
+        });
+    }
+
+    function place(p) {
+        const { bx, by, cw, ch, m, w, h, tray, pw, ph } = geo;
+        let x, y;
+        if (p.mode === 'snapped') {
+            x = bx + p.c * cw - m; y = by + p.r * ch - m;
+        } else if (p.mode === 'tray') {
+            x = tray.x + p.tx * Math.max(0, tray.w - pw); y = tray.y + p.ty * Math.max(0, tray.h - ph);
+        } else {
+            x = clamp(p.fx * w, -pw * 0.5, w - pw * 0.5); y = clamp(p.fy * h, -ph * 0.5, h - ph * 0.5);
+        }
+        p.x = x;
+        p.y = y;
+        p.el.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // پخش یکنواخت در سینی (شبکه با جابه‌جایی کوچک، به ترتیب تصادفی) تا تکه‌ای کاملاً زیر دیگری نماند
+    function scatter(list) {
+        const { tray } = geo, n = list.length;
+        if (!n) return;
+        const gc = clamp(Math.round(Math.sqrt(n * tray.w / Math.max(1, tray.h))), 1, n);
+        const gr = Math.ceil(n / gc);
+        const slots = shuffledNumbers(n);
+        list.forEach((p, i) => {
+            const sl = slots[i] - 1;
+            const jx = gc > 1 ? (Math.random() - 0.5) * 0.35 / (gc - 1) : 0;
+            const jy = gr > 1 ? (Math.random() - 0.5) * 0.35 / (gr - 1) : 0;
+            p.mode = 'tray';
+            p.tx = clamp((gc > 1 ? (sl % gc) / (gc - 1) : 0.5) + jx, 0, 1);
+            p.ty = clamp((gr > 1 ? Math.floor(sl / gc) / (gr - 1) : 0.5) + jy, 0, 1);
+        });
+    }
+
+    function layout() {
+        if (!img || !frame) return;
+        const prev = geo;
+        const w = focusBoard.clientWidth, h = focusBoard.clientHeight;
+        if (w < 60 || h < 60) return; // هنوز اندازه نگرفته؛ ResizeObserver دوباره صدا می‌زند
+        geo = geometry(w, h, cols, rows);
+        if (solved) { // پازل کامل: تصویر وسط صفحه، بالای پیام پایان
+            geo.bx = (w - geo.W) / 2;
+            geo.by = (h - geo.H) / 2;
+        }
+        // اولین چیدمان یا چرخش گوشی (جای سینی عوض می‌شود): تکه‌های آزاد دوباره در سینی پخش شوند
+        if (pieces.some(p => p.mode === 'new') || (prev && prev.landscape !== geo.landscape)) {
+            scatter(pieces.filter(p => p.mode !== 'snapped'));
+        }
+        Object.assign(frame.style, { left: geo.bx + 'px', top: geo.by + 'px', width: geo.W + 'px', height: geo.H + 'px' });
+        render();
+        pieces.forEach(place);
+    }
+
+    function onResize() {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(layout, 80);
+    }
+
+    function build() {
+        destroy();
+        const id = ++runId;
+        solved = false;
+        [cols, rows] = JIG_GRIDS[focusSettings.pieces];
+        const sign = () => (Math.random() < 0.5 ? 1 : -1);
+        edgesH = Array.from({ length: rows }, () => Array.from({ length: cols }, sign));
+        edgesV = Array.from({ length: rows }, () => Array.from({ length: cols }, sign));
+        frame = document.createElement('div');
+        frame.className = 'jig-frame';
+        frame.classList.toggle('hint', focusSettings.hint);
+        frame.innerHTML = '<div class="jig-ghost"></div><div class="jig-full"></div>';
+        focusBoard.appendChild(frame);
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            const el = document.createElement('canvas');
+            el.className = 'jig-piece';
+            el.style.zIndex = ++zTop;
+            pieces.push({ r, c, el, mode: 'new', x: 0, y: 0 });
+            focusBoard.appendChild(el);
+        }
+        const im = new Image();
+        im.onload = () => {
+            if (id !== runId) return; // در این فاصله بسته یا دوباره شروع شد
+            img = im;
+            layout();
+        };
+        im.src = `assets/images/${images[focusSettings.picture]}-m.webp`;
+        if (window.ResizeObserver) {
+            ro = new ResizeObserver(onResize);
+            ro.observe(focusBoard);
+        }
+        window.addEventListener('resize', onResize);
+        window.addEventListener('orientationchange', onResize);
+    }
+
+    function destroy() {
+        runId++;
+        if (ro) { ro.disconnect(); ro = null; }
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('orientationchange', onResize);
+        clearTimeout(resizeT);
+        pieces = [];
+        frame = null;
+        img = null;
+        geo = null;
+        drag = null;
+    }
+
+    function opaqueAt(p, clientX, clientY) {
+        const rect = p.el.getBoundingClientRect();
+        const x = Math.floor((clientX - rect.left) * p.dpr), y = Math.floor((clientY - rect.top) * p.dpr);
+        if (x < 0 || y < 0 || x >= p.el.width || y >= p.el.height) return false;
+        return p.el.getContext('2d').getImageData(x, y, 1, 1).data[3] > 20;
+    }
+
+    function finish() {
+        solved = true;
+        const id = runId;
+        setTimeout(() => {
+            if (id !== runId || !frame) return;
+            frame.classList.add('complete');
+            frame.style.zIndex = ++zTop;
+            playPairsChime();
+            endFocus(true);
+            onResize(); // پیام پایان جای صفحه را کم می‌کند؛ تصویر دوباره وسط بیاید
+        }, 400);
+    }
+
+    focusBoard.addEventListener('pointerdown', (e) => {
+        if (!isJigsaw() || focusRun.state !== 'running' || solved || drag || !geo) return;
+        // تکه‌ی بالایی که زیر انگشت واقعاً تصویر دارد (نه گوشه‌ی شفاف بوم)
+        const hit = document.elementsFromPoint(e.clientX, e.clientY)
+            .map(el => pieces.find(p => p.el === el))
+            .find(p => p && p.mode !== 'snapped' && opaqueAt(p, e.clientX, e.clientY));
+        if (!hit) return;
+        e.preventDefault();
+        drag = { p: hit, id: e.pointerId, dx: e.clientX - hit.x, dy: e.clientY - hit.y };
+        hit.el.style.zIndex = ++zTop;
+        hit.el.classList.add('dragging');
+        try { focusBoard.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+    focusBoard.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag.p.mode = 'free';
+        drag.p.fx = (e.clientX - drag.dx) / geo.w;
+        drag.p.fy = (e.clientY - drag.dy) / geo.h;
+        place(drag.p);
+    });
+    function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        const p = drag.p;
+        drag = null;
+        p.el.classList.remove('dragging');
+        const { bx, by, cw, ch, m } = geo;
+        if (Math.hypot(p.x - (bx + p.c * cw - m), p.y - (by + p.r * ch - m)) < Math.min(cw, ch) * SNAP) {
+            p.mode = 'snapped';
+            p.el.style.zIndex = 1;
+            p.el.classList.add('snapped', 'flash');
+            place(p);
+            if (pieces.every(q => q.mode === 'snapped')) finish();
+        }
+    }
+    focusBoard.addEventListener('pointerup', endDrag);
+    focusBoard.addEventListener('pointercancel', endDrag);
+
+    return {
+        build,
+        destroy,
+        allowedLevels,
+        relayout: onResize,
+        setHint(on) { if (frame) frame.classList.toggle('hint', on); },
+        placedCount: () => pieces.filter(p => p.mode === 'snapped').length
+    };
+})();
+
+function renderJigsawSettings() {
+    if (!focusJigsawImages.childElementCount) {
+        images.forEach((name, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'jig-thumb';
+            b.dataset.picture = String(i);
+            b.style.backgroundImage = `url(assets/images/${name}-thumb.webp)`;
+            b.addEventListener('click', () => {
+                focusSettings.picture = i;
+                saveFocusSettings();
+                renderFocusPanel();
+            });
+            focusJigsawImages.appendChild(b);
+        });
+    }
+    focusJigsawImages.querySelectorAll('.jig-thumb').forEach(b => {
+        const on = Number(b.dataset.picture) === focusSettings.picture;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-label', bt('ariaJigsawImage').replace('{0}', fmtNum(Number(b.dataset.picture) + 1)));
+    });
+    const allowed = jigsaw.allowedLevels();
+    const current = allowed.includes(focusSettings.pieces) ? focusSettings.pieces : allowed[allowed.length - 1];
+    focusJigsawBtns.forEach(b => {
+        const n = Number(b.dataset.pieces);
+        b.hidden = !allowed.includes(n);
+        b.textContent = fmtNum(n);
+        b.classList.toggle('active', n === current);
+        b.setAttribute('aria-pressed', String(n === current));
+    });
+}
+
+function setFocusHintBtn() {
+    focusHintBtn.classList.toggle('active', focusSettings.hint);
+    focusHintBtn.setAttribute('aria-pressed', String(focusSettings.hint));
+}
+
 function buildFocusBoard() {
     focusBoard.textContent = '';
     focusBoard.classList.toggle('focus-pairs', isPairs());
-    if (isPairs()) {
+    focusBoard.classList.toggle('focus-jigsaw', isJigsaw());
+    if (isPairs() || isJigsaw()) {
         focusBoard.classList.remove('focus-grid', 'focus-rings');
-        buildPairsBoard();
+        if (isPairs()) buildPairsBoard(); else jigsaw.build();
         return;
     }
     const n = focusSettings.count;
@@ -6905,7 +7252,14 @@ function beginFocus() {
     focusStage.hidden = false;
     focusTop.hidden = false;
     focusTimeEl.hidden = !focusSettings.showTimer || isPairs();
-    focusNextBox.hidden = isPairs();
+    focusNextBox.hidden = isPairs() || isJigsaw();
+    focusHintBtn.hidden = !isJigsaw();
+    setFocusHintBtn();
+    if (isJigsaw()) {
+        // سطحی که روی این صفحه جا نمی‌شود، به بزرگ‌ترین سطح مجاز برگردد (ذخیره نمی‌شود)
+        const allowed = jigsaw.allowedLevels();
+        if (!allowed.includes(focusSettings.pieces)) focusSettings.pieces = allowed[allowed.length - 1];
+    }
     pairsRun.id++;
     pairsRun.first = null;
     pairsRun.lock = false;
@@ -6917,7 +7271,9 @@ function beginFocus() {
     clearInterval(focusRun.tickId);
     focusRun.tickId = setInterval(updateFocusTime, 500);
     requestSessionWakeLock();
-    track('focus_start', isPairs()
+    track('focus_start', isJigsaw()
+        ? { exercise: 'jigsaw', count: focusSettings.pieces, picture: focusSettings.picture }
+        : isPairs()
         ? { exercise: 'pairs', count: focusSettings.cards }
         : { exercise: focusSettings.exercise, count: focusSettings.count, speed: focusSettings.speed });
 }
@@ -6933,9 +7289,22 @@ function endFocus(completed) {
     if (!completed) {
         pairsRun.id++; // تایمرهای در حال اجرای جفت‌ها بی‌اثر شوند
         closeFocusStage();
-        track('focus_stopped', isPairs()
+        track('focus_stopped', isJigsaw()
+            ? { exercise: 'jigsaw', count: focusSettings.pieces, reached: jigsaw.placedCount() }
+            : isPairs()
             ? { exercise: 'pairs', count: focusSettings.cards, reached: pairsRun.matched / 2 }
             : { exercise: focusSettings.exercise, count: focusSettings.count, reached: focusRun.next - 1 });
+        return;
+    }
+
+    if (isJigsaw()) {
+        // تصویر کامل روی صفحه می‌ماند و پیام زیر آن می‌آید
+        focusResultTitle.textContent = bt('focusJigsawDone');
+        focusResultBest.textContent = '';
+        focusTop.hidden = true;
+        focusResult.hidden = false;
+        focusAgainBtn.focus();
+        track('focus_complete', { exercise: 'jigsaw', count: focusSettings.pieces, picture: focusSettings.picture, seconds: Math.round(seconds) });
         return;
     }
 
@@ -6966,6 +7335,7 @@ function endFocus(completed) {
 
 function closeFocusStage() {
     focusStage.hidden = true;
+    jigsaw.destroy();
     focusBoard.textContent = '';
     if (document.contains(focusIcon)) focusIcon.focus();
 }
@@ -7033,6 +7403,17 @@ focusSpeedBtns.forEach(b => b.addEventListener('click', () => {
     saveFocusSettings();
     renderFocusPanel();
 }));
+focusJigsawBtns.forEach(b => b.addEventListener('click', () => {
+    focusSettings.pieces = Number(b.dataset.pieces);
+    saveFocusSettings();
+    renderFocusPanel();
+}));
+focusHintBtn.addEventListener('click', () => {
+    focusSettings.hint = !focusSettings.hint;
+    saveFocusSettings();
+    setFocusHintBtn();
+    jigsaw.setHint(focusSettings.hint);
+});
 focusPairsBtns.forEach(b => b.addEventListener('click', () => {
     focusSettings.cards = Number(b.dataset.cards);
     saveFocusSettings();
@@ -7054,6 +7435,12 @@ focusTimerChip.addEventListener('click', () => {
 focusStartBtn.addEventListener('click', beginFocus);
 focusStopBtn.addEventListener('click', () => endFocus(false));
 focusAgainBtn.addEventListener('click', () => {
+    if (isJigsaw()) {
+        // پازل بعدی با تصویر بعدی
+        focusSettings.picture = (focusSettings.picture + 1) % images.length;
+        saveFocusSettings();
+        renderFocusPanel();
+    }
     focusRun.state = 'idle';
     beginFocus();
 });
@@ -7071,6 +7458,7 @@ document.addEventListener('calm:languagechange', () => {
     if (focusRun.state === 'running') {
         focusBoard.querySelectorAll('.focus-num').forEach(b => { b.textContent = localizeDigits(b.dataset.n); });
         focusNextNum.textContent = localizeDigits(String(focusRun.next));
+        if (isJigsaw()) jigsaw.relayout();
         focusBoard.querySelectorAll('.pair-card').forEach(b => {
             b.setAttribute('aria-label', bt('ariaPairCard').replace('{0}', fmtNum(b.dataset.i)));
         });
@@ -7088,7 +7476,7 @@ renderFocusPanel();
 //   ?min=10&sound=river              مدیتیشن ۱۰ دقیقه‌ای با صدای رودخانه
 //   ?lang=en                         فقط زبان
 //   ?min=15&bg=kaleidoscope          مدیتیشن ۱۵ دقیقه‌ای با پس‌زمینه‌ی زیبابین
-// focus=rings|grid|pairs | count=20..100 (برای pairs: 8|12|16) | speed=still|slow|medium|fast | timer=1  تمرین تمرکز (مثلاً ?focus=rings&count=40&speed=slow)
+// focus=rings|grid|pairs|jigsaw | count=20..100 (برای pairs: 8|12|16، برای jigsaw: 6|12|24|48|96) | speed=still|slow|medium|fast | timer=1  تمرین تمرکز (مثلاً ?focus=rings&count=40&speed=slow)
 // breath=الگو | min=دقیقه | sound=Fire|Jungle|River|Sea|432Hz|528Hz|Whale52Hz|none | img=0..4 یا kaleidoscope یا kaleidoscope-soft (برای مدیتیشن و تنفس) | rounds=1..99 | lang=fa|en
 // تنظیمات فقط برای همین بازدید اعمال می‌شود (در localStorage ذخیره نمی‌شود)
 // و جلسه بعد از فشردن «شروع» شروع می‌شود، چون مرورگر بدون کلیک اجازه‌ی پخش صدا نمی‌دهد.
@@ -7139,6 +7527,9 @@ renderFocusPanel();
         if (focusParam === 'pairs') {
             const cards = parseInt(params.get('count'));
             if (PAIRS_SIZES.includes(cards)) focusSettings.cards = cards;
+        } else if (focusParam === 'jigsaw') {
+            const pieces = parseInt(params.get('count'));
+            if (pieces in JIG_GRIDS) focusSettings.pieces = pieces;
         } else if (params.get('count') !== null) focusSettings.count = clampFocusCount(params.get('count'));
         const speedParam = (params.get('speed') || '').toLowerCase();
         if (speedParam in FOCUS_SPEEDS) focusSettings.speed = speedParam;
@@ -7198,6 +7589,7 @@ renderFocusPanel();
 const blogUrl = () => (currentLang === 'en' ? '/en/blog/' : '/blog/');
 
 const WHATS_NEW = [
+    { id: 7, titleKey: 'wnJigsawTitle', bodyKey: 'wnJigsawBody', badge: 'focusIcon', until: '2027-03-31' },
     { id: 6, titleKey: 'wnPairsTitle', bodyKey: 'wnPairsBody', badge: 'focusIcon', until: '2027-03-31' },
     { id: 5, titleKey: 'wnFocusTitle', bodyKey: 'wnFocusBody', badge: 'focusIcon', until: '2027-02-28' },
     { id: 4, titleKey: 'wnBlogTitle', bodyKey: 'wnBlogBody', linkKey: 'wnBlogLink', until: '2027-01-31' },
