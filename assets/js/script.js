@@ -583,6 +583,15 @@ Object.assign(translations.en, {
     focusDone: 'Done! Your time: {0}',
     focusNewBest: 'A new best time for this setup.',
     focusPrevBest: 'Best time: {0}',
+    focusExPairs: 'Pairs',
+    focusCardPairs: 'Remember where each image is',
+    focusDescPairs: 'Turn two cards at a time. When they match they stay open. Take it slowly and remember where each image is.',
+    focusPairsLabel: 'How many cards',
+    focusPairsDone: 'All pairs found.',
+    focusPairsMoves: '{0} moves',
+    ariaPairCard: 'Card {0}',
+    wnPairsTitle: 'New exercise: Pairs',
+    wnPairsBody: 'A gentle memory game among the focus exercises: turn the cards over and find matching images. No timer, no score.',
     wnFocusTitle: 'Focus exercises',
     wnFocusBody: 'A new button opens a set of focus exercises: find the numbers in order on turning rings or on a classic Schulte table. Choose how many numbers you want, from 20 to 100.'
 });
@@ -614,6 +623,15 @@ Object.assign(translations.fa, {
     focusDone: 'تمام شد! زمان شما: {0}',
     focusNewBest: 'بهترین زمان تازه برای این تنظیمات.',
     focusPrevBest: 'بهترین زمان: {0}',
+    focusExPairs: 'جفت‌ها',
+    focusCardPairs: 'جای تصویرها را به خاطر بسپارید',
+    focusDescPairs: 'هر بار دو کارت را برگردانید. اگر یکی باشند باز می‌مانند. آرام پیش بروید و جای هر تصویر را به خاطر بسپارید.',
+    focusPairsLabel: 'تعداد کارت‌ها',
+    focusPairsDone: 'همه‌ی جفت‌ها پیدا شد.',
+    focusPairsMoves: '{0} حرکت',
+    ariaPairCard: 'کارت {0}',
+    wnPairsTitle: 'تمرین تازه: جفت‌ها',
+    wnPairsBody: 'یک بازی آرام حافظه در میان تمرین‌های تمرکز: کارت‌ها را برگردانید و تصویرهای یکسان را پیدا کنید. بدون زمان و امتیاز.',
     wnFocusTitle: 'تمرین‌های تمرکز',
     wnFocusBody: 'دکمه‌ی تازه‌ای مجموعه‌ای از تمرین‌های تمرکز را باز می‌کند: پیدا کردن عددها به ترتیب روی حلقه‌های چرخان یا روی جدول کلاسیک شولته. تعداد عددها را از ۲۰ تا ۱۰۰ خودتان انتخاب کنید.'
 });
@@ -6582,11 +6600,13 @@ renderBreathPanel();
 // تمرین‌های تمرکز (حلقه‌های چرخان، جدول شولته)
 // ============================================
 // عددهای ۱ تا N پخش می‌شوند و کاربر باید به ترتیب لمسشان کند.
-// لینک: ?focus=rings|grid&count=20..100&speed=still|slow|medium|fast&timer=1
+// «جفت‌ها» (pairs): کارت‌های برعکس، دو به دو برگردانده می‌شوند تا تصویرهای یکسان پیدا شوند (بدون زمان و امتیاز).
+// لینک: ?focus=rings|grid&count=20..100&speed=still|slow|medium|fast&timer=1  یا  ?focus=pairs&count=8|12|16
 const FOCUS_MIN = 20;
 const FOCUS_MAX = 100;
 const FOCUS_SPEEDS = { still: 0, slow: 90, medium: 50, fast: 28 }; // ثانیه برای یک دور کامل حلقه‌ی اول
-const FOCUS_EXERCISES = ['rings', 'grid'];
+const FOCUS_EXERCISES = ['rings', 'grid', 'pairs'];
+const PAIRS_SIZES = [8, 12, 16];
 const FOCUS_KEY = 'calm-focus';
 const FOCUS_BEST_KEY = 'calm-focus-best';
 
@@ -6601,6 +6621,11 @@ const focusPanelTitle = document.getElementById('focusPanelTitle');
 let focusView = 'hub'; // 'hub' = فهرست تمرین‌ها، 'settings' = تنظیمات تمرین انتخاب‌شده
 const focusSpeedBtns = document.querySelectorAll('#focusSpeeds .session-chip');
 const focusSpeedRow = document.getElementById('focusSpeedRow');
+const focusCountRow = document.getElementById('focusCountRow');
+const focusPairsRow = document.getElementById('focusPairsRow');
+const focusPairsBtns = document.querySelectorAll('#focusPairsChips .session-chip');
+const focusTimerRow = document.getElementById('focusTimerRow');
+const focusNextBox = document.getElementById('focusNextBox');
 const focusCountInput = document.getElementById('focusCount');
 const focusCountVal = document.getElementById('focusCountVal');
 const focusTimerChip = document.getElementById('focusTimerChip');
@@ -6621,8 +6646,13 @@ const focusAgainBtn = document.getElementById('focusAgainBtn');
 const focusCloseBtn = document.getElementById('focusCloseBtn');
 
 const focusReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let focusSettings = { exercise: 'rings', count: 40, speed: focusReducedMotion ? 'still' : 'slow', showTimer: false };
+let focusSettings = { exercise: 'rings', count: 40, speed: focusReducedMotion ? 'still' : 'slow', showTimer: false, cards: 12 };
 const focusRun = { state: 'idle', next: 1, total: 0, startAt: 0, tickId: null };
+// وضعیت بازی جفت‌ها؛ id برای این است که تایمرهای دورِ قبلی روی دورِ تازه اثر نگذارند
+const pairsRun = { id: 0, first: null, lock: false, moves: 0, matched: 0 };
+const isPairs = () => focusSettings.exercise === 'pairs';
+const FOCUS_TITLE_KEYS = { rings: 'focusExRings', grid: 'focusExGrid', pairs: 'focusExPairs' };
+const FOCUS_DESC_KEYS = { rings: 'focusDescRings', grid: 'focusDescGrid', pairs: 'focusDescPairs' };
 
 const clampFocusCount = (v) => Math.min(FOCUS_MAX, Math.max(FOCUS_MIN, Math.round(Number(v)) || 40));
 
@@ -6634,6 +6664,7 @@ function loadFocusSettings() {
         if (saved.count) focusSettings.count = clampFocusCount(saved.count);
         if (saved.speed in FOCUS_SPEEDS) focusSettings.speed = saved.speed;
         focusSettings.showTimer = saved.showTimer === true;
+        if (PAIRS_SIZES.includes(saved.cards)) focusSettings.cards = saved.cards;
     } catch (e) { /* ذخیره‌سازی بسته یا داده‌ی خراب */ }
 }
 
@@ -6663,20 +6694,29 @@ function renderFocusPanel() {
     const inSettings = focusView === 'settings';
     focusHub.hidden = inSettings;
     focusSettingsView.hidden = !inSettings;
-    focusPanelTitle.textContent = bt(inSettings ? (focusSettings.exercise === 'rings' ? 'focusExRings' : 'focusExGrid') : 'focusTitle');
+    focusPanelTitle.textContent = bt(inSettings ? FOCUS_TITLE_KEYS[focusSettings.exercise] : 'focusTitle');
     focusSpeedBtns.forEach(b => {
         const on = b.dataset.speed === focusSettings.speed;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', String(on));
     });
     focusSpeedRow.hidden = focusSettings.exercise !== 'rings';
+    focusCountRow.hidden = isPairs();
+    focusTimerRow.hidden = isPairs();
+    focusPairsRow.hidden = !isPairs();
+    focusPairsBtns.forEach(b => {
+        const on = Number(b.dataset.cards) === focusSettings.cards;
+        b.textContent = fmtNum(b.dataset.cards);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+    });
     focusCountInput.value = focusSettings.count;
     focusCountVal.textContent = fmtNum(focusSettings.count);
     focusTimerChip.classList.toggle('active', focusSettings.showTimer);
     focusTimerChip.setAttribute('aria-pressed', String(focusSettings.showTimer));
-    focusDescEl.textContent = bt(focusSettings.exercise === 'rings' ? 'focusDescRings' : 'focusDescGrid');
+    focusDescEl.textContent = bt(FOCUS_DESC_KEYS[focusSettings.exercise]);
 
-    const best = readFocusBest();
+    const best = isPairs() ? null : readFocusBest(); // جفت‌ها رکورد ندارد
     focusBestEl.hidden = best === null;
     if (best !== null) focusBestEl.textContent = bt('focusBest').replace('{0}', formatBreathTotal(best));
 
@@ -6723,10 +6763,92 @@ function layoutRings(n) {
     return { radii: best.radii, counts, size: best.size };
 }
 
+// تصویرهای پرشده و درخشان جفت‌ها: [رنگ درخشش، دو رنگ گرادیان، بدنه‌ی svg (url(#G) = گرادیان همین کارت)]
+const PAIRS_ICONS = {
+    moon: ['#cfd6ff', '#ffffff', '#9aa6ff', '<path fill="url(#G)" d="M62 12a40 40 0 1 0 26 58A34 34 0 0 1 62 12z"/>'],
+    sun: ['#ffd27a', '#fff6d8', '#ffb347', '<circle cx="50" cy="50" r="22" fill="url(#G)"/>' +
+        Array.from({ length: 8 }, (_, i) => `<rect x="47" y="8" width="6" height="14" rx="3" fill="#ffc76b" transform="rotate(${i * 45} 50 50)"/>`).join('')],
+    leaf: ['#8fe3a8', '#d8ffe2', '#3fbf74', '<path fill="url(#G)" d="M18 82C14 40 44 14 86 14c2 44-26 72-68 68z"/><path d="M22 78L70 30" stroke="#1f7a47" stroke-width="3" stroke-linecap="round" opacity=".55"/>'],
+    wave: ['#7fd3ff', '#e0f6ff', '#3a9ee6', '<path fill="url(#G)" d="M8 60c10-14 22-14 32 0s22 14 32 0 16-10 20-6v30H8z"/><path fill="#bfe9ff" opacity=".6" d="M8 44c10-12 22-12 32 0s22 12 32 0 16-8 20-4v8c-4-4-10-2-20 4s-22 12-32 0-22-12-32 0z"/>'],
+    flame: ['#ff9a5a', '#fff1c4', '#ff6a2b', '<path fill="url(#G)" d="M50 8c6 18 26 28 26 52a26 26 0 0 1-52 0c0-14 8-20 12-30 4 8 8 10 10 10 0-12 0-22 4-32z"/><ellipse cx="50" cy="68" rx="9" ry="13" fill="#fff6d6" opacity=".85"/>'],
+    mountain: ['#b8a6ff', '#efeaff', '#7f6bd6', '<path fill="url(#G)" d="M6 86L38 30l14 22 10-14 32 48z"/><path fill="#ffffff" opacity=".85" d="M38 30l-8 14 8-4 6 6z"/>'],
+    star: ['#fff1a6', '#fffbe3', '#ffd23f', '<path fill="url(#G)" d="M50 6l11 30 32 2-25 20 9 31-27-18-27 18 9-31L7 38l32-2z"/>'],
+    drop: ['#86c8ff', '#eaf5ff', '#4a8df0', '<path fill="url(#G)" d="M50 8C38 30 22 46 22 64a28 28 0 0 0 56 0C78 46 62 30 50 8z"/><ellipse cx="40" cy="60" rx="6" ry="10" fill="#fff" opacity=".5"/>']
+};
+
+function buildPairsBoard() {
+    const n = focusSettings.cards;
+    const keys = shuffledNumbers(Object.keys(PAIRS_ICONS).length).slice(0, n / 2).map(i => Object.keys(PAIRS_ICONS)[i - 1]);
+    const deck = shuffledNumbers(n).map(i => keys[(i - 1) % keys.length]);
+    focusBoard.style.setProperty('--cols', 4);
+    focusBoard.style.setProperty('--rows', n / 4);
+    deck.forEach((key, i) => {
+        const [glow, c1, c2, body] = PAIRS_ICONS[key];
+        const gid = `pg${pairsRun.id}-${i}`; // شناسه‌ی یکتا تا گرادیان کارت‌های هم‌شکل با هم تداخل نکند
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pair-card';
+        b.dataset.key = key;
+        b.dataset.i = String(i + 1);
+        b.style.setProperty('--glow', glow);
+        b.setAttribute('aria-label', bt('ariaPairCard').replace('{0}', fmtNum(i + 1)));
+        b.innerHTML = '<span class="pair-face pair-back" aria-hidden="true"></span>' +
+            '<span class="pair-face pair-front" aria-hidden="true"><svg viewBox="0 0 100 100">' +
+            `<defs><radialGradient id="${gid}" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>` +
+            body.replace(/url\(#G\)/g, `url(#${gid})`) + '</svg></span>';
+        focusBoard.appendChild(b);
+    });
+}
+
+let pairsBell = null;
+function playPairsChime() {
+    if (!audio.volume) return;
+    if (!pairsBell) pairsBell = new Audio(sounds['chimes-bronze-singing-bowl-ding.mp3']);
+    pairsBell.volume = Math.min(1, audio.volume * 1.2); // نسبت به «میزان صدای زنگ»
+    pairsBell.currentTime = 0;
+    pairsBell.play().catch(() => { /* پخش ممکن نشد؛ بازی بی‌صدا ادامه می‌یابد */ });
+}
+
+function handlePairTap(card) {
+    if (focusRun.state !== 'running' || pairsRun.lock || card === pairsRun.first ||
+        card.classList.contains('flipped')) return;
+    card.classList.add('flipped');
+    if (!pairsRun.first) { pairsRun.first = card; return; }
+    const a = pairsRun.first, b = card, id = pairsRun.id;
+    pairsRun.first = null;
+    pairsRun.moves++;
+    if (a.dataset.key === b.dataset.key) {
+        setTimeout(() => {
+            if (id !== pairsRun.id) return;
+            a.classList.add('matched');
+            b.classList.add('matched');
+            playPairsChime();
+            pairsRun.matched += 2;
+            if (pairsRun.matched === focusSettings.cards) {
+                setTimeout(() => { if (id === pairsRun.id) endFocus(true); }, 1400);
+            }
+        }, 450);
+    } else {
+        pairsRun.lock = true;
+        setTimeout(() => {
+            if (id !== pairsRun.id) return;
+            a.classList.remove('flipped');
+            b.classList.remove('flipped');
+            pairsRun.lock = false;
+        }, 1100);
+    }
+}
+
 function buildFocusBoard() {
+    focusBoard.textContent = '';
+    focusBoard.classList.toggle('focus-pairs', isPairs());
+    if (isPairs()) {
+        focusBoard.classList.remove('focus-grid', 'focus-rings');
+        buildPairsBoard();
+        return;
+    }
     const n = focusSettings.count;
     const order = shuffledNumbers(n);
-    focusBoard.textContent = '';
     focusBoard.classList.toggle('focus-grid', focusSettings.exercise === 'grid');
     focusBoard.classList.toggle('focus-rings', focusSettings.exercise === 'rings');
 
@@ -6782,14 +6904,22 @@ function beginFocus() {
     focusBoard.hidden = false;
     focusStage.hidden = false;
     focusTop.hidden = false;
-    focusTimeEl.hidden = !focusSettings.showTimer;
+    focusTimeEl.hidden = !focusSettings.showTimer || isPairs();
+    focusNextBox.hidden = isPairs();
+    pairsRun.id++;
+    pairsRun.first = null;
+    pairsRun.lock = false;
+    pairsRun.moves = 0;
+    pairsRun.matched = 0;
     buildFocusBoard();
     focusRun.startAt = performance.now();
     updateFocusTime();
     clearInterval(focusRun.tickId);
     focusRun.tickId = setInterval(updateFocusTime, 500);
     requestSessionWakeLock();
-    track('focus_start', { exercise: focusSettings.exercise, count: focusSettings.count, speed: focusSettings.speed });
+    track('focus_start', isPairs()
+        ? { exercise: 'pairs', count: focusSettings.cards }
+        : { exercise: focusSettings.exercise, count: focusSettings.count, speed: focusSettings.speed });
 }
 
 function endFocus(completed) {
@@ -6801,8 +6931,22 @@ function endFocus(completed) {
     if (session.state === 'idle' && breath.state === 'idle') releaseSessionWakeLock();
 
     if (!completed) {
+        pairsRun.id++; // تایمرهای در حال اجرای جفت‌ها بی‌اثر شوند
         closeFocusStage();
-        track('focus_stopped', { exercise: focusSettings.exercise, count: focusSettings.count, reached: focusRun.next - 1 });
+        track('focus_stopped', isPairs()
+            ? { exercise: 'pairs', count: focusSettings.cards, reached: pairsRun.matched / 2 }
+            : { exercise: focusSettings.exercise, count: focusSettings.count, reached: focusRun.next - 1 });
+        return;
+    }
+
+    if (isPairs()) {
+        focusResultTitle.textContent = bt('focusPairsDone');
+        focusResultBest.textContent = bt('focusPairsMoves').replace('{0}', fmtNum(pairsRun.moves));
+        focusBoard.hidden = true;
+        focusTop.hidden = true;
+        focusResult.hidden = false;
+        focusAgainBtn.focus();
+        track('focus_complete', { exercise: 'pairs', count: focusSettings.cards, moves: pairsRun.moves, seconds: Math.round(seconds) });
         return;
     }
 
@@ -6852,6 +6996,11 @@ focusBoard.addEventListener('click', (e) => {
     if (btn && e.detail === 0) handleFocusTap(btn);
 });
 
+focusBoard.addEventListener('click', (e) => {
+    const card = e.target.closest('.pair-card');
+    if (card) handlePairTap(card);
+});
+
 // ---------- پنل ----------
 
 focusIcon.addEventListener('click', () => {
@@ -6881,6 +7030,11 @@ focusBackBtn.addEventListener('click', () => {
 });
 focusSpeedBtns.forEach(b => b.addEventListener('click', () => {
     focusSettings.speed = b.dataset.speed;
+    saveFocusSettings();
+    renderFocusPanel();
+}));
+focusPairsBtns.forEach(b => b.addEventListener('click', () => {
+    focusSettings.cards = Number(b.dataset.cards);
     saveFocusSettings();
     renderFocusPanel();
 }));
@@ -6917,6 +7071,9 @@ document.addEventListener('calm:languagechange', () => {
     if (focusRun.state === 'running') {
         focusBoard.querySelectorAll('.focus-num').forEach(b => { b.textContent = localizeDigits(b.dataset.n); });
         focusNextNum.textContent = localizeDigits(String(focusRun.next));
+        focusBoard.querySelectorAll('.pair-card').forEach(b => {
+            b.setAttribute('aria-label', bt('ariaPairCard').replace('{0}', fmtNum(b.dataset.i)));
+        });
     }
 });
 
@@ -6931,7 +7088,7 @@ renderFocusPanel();
 //   ?min=10&sound=river              مدیتیشن ۱۰ دقیقه‌ای با صدای رودخانه
 //   ?lang=en                         فقط زبان
 //   ?min=15&bg=kaleidoscope          مدیتیشن ۱۵ دقیقه‌ای با پس‌زمینه‌ی زیبابین
-// focus=rings|grid | count=20..100 | speed=still|slow|medium|fast | timer=1  تمرین تمرکز (مثلاً ?focus=rings&count=40&speed=slow)
+// focus=rings|grid|pairs | count=20..100 (برای pairs: 8|12|16) | speed=still|slow|medium|fast | timer=1  تمرین تمرکز (مثلاً ?focus=rings&count=40&speed=slow)
 // breath=الگو | min=دقیقه | sound=Fire|Jungle|River|Sea|432Hz|528Hz|Whale52Hz|none | img=0..4 یا kaleidoscope یا kaleidoscope-soft (برای مدیتیشن و تنفس) | rounds=1..99 | lang=fa|en
 // تنظیمات فقط برای همین بازدید اعمال می‌شود (در localStorage ذخیره نمی‌شود)
 // و جلسه بعد از فشردن «شروع» شروع می‌شود، چون مرورگر بدون کلیک اجازه‌ی پخش صدا نمی‌دهد.
@@ -6979,7 +7136,10 @@ renderFocusPanel();
 
     if (FOCUS_EXERCISES.includes(focusParam)) {
         focusSettings.exercise = focusParam;
-        if (params.get('count') !== null) focusSettings.count = clampFocusCount(params.get('count'));
+        if (focusParam === 'pairs') {
+            const cards = parseInt(params.get('count'));
+            if (PAIRS_SIZES.includes(cards)) focusSettings.cards = cards;
+        } else if (params.get('count') !== null) focusSettings.count = clampFocusCount(params.get('count'));
         const speedParam = (params.get('speed') || '').toLowerCase();
         if (speedParam in FOCUS_SPEEDS) focusSettings.speed = speedParam;
         if (params.get('timer') === '1') focusSettings.showTimer = true;
@@ -7038,6 +7198,7 @@ renderFocusPanel();
 const blogUrl = () => (currentLang === 'en' ? '/en/blog/' : '/blog/');
 
 const WHATS_NEW = [
+    { id: 6, titleKey: 'wnPairsTitle', bodyKey: 'wnPairsBody', badge: 'focusIcon', until: '2027-03-31' },
     { id: 5, titleKey: 'wnFocusTitle', bodyKey: 'wnFocusBody', badge: 'focusIcon', until: '2027-02-28' },
     { id: 4, titleKey: 'wnBlogTitle', bodyKey: 'wnBlogBody', linkKey: 'wnBlogLink', until: '2027-01-31' },
     { id: 3, titleKey: 'wnKaleidoTitle', bodyKey: 'wnKaleidoBody', badge: 'settingsIcon', until: '2027-01-31' },
@@ -7099,8 +7260,11 @@ const whatsNew = (function setupWhatsNew() {
             if (active && !el.dataset.wnBound) {
                 el.dataset.wnBound = '1';
                 el.addEventListener('click', () => {
+                    // چند خبر ممکن است روی یک آیکون نشان داشته باشند؛ همه با هم برداشته شوند
                     const next = readBadges();
-                    if (!next.includes(item.id)) next.push(item.id);
+                    WHATS_NEW.filter(w => w.badge === item.badge).forEach(w => {
+                        if (!next.includes(w.id)) next.push(w.id);
+                    });
                     writeStr(WN_BADGES_KEY, JSON.stringify(next));
                     el.classList.remove('has-new-badge');
                 });
